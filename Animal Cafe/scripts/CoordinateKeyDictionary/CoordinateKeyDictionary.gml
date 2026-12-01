@@ -18,6 +18,15 @@ function CoordinateKeyDictionary() constructor {
 		}
 	}
 	
+	// Alternative get function when a key is already had.
+	static get_keyed = function(_xy) {
+		try {
+			return contents[$ _xy];
+		} catch (exception) {
+			show_debug_message("No such object.");
+		}
+	}
+	
 	/// @desc Remove a value in the dictionary.
 	static remove = function (_x, _y) {
 		var key = keyify(_x, _y);
@@ -26,6 +35,14 @@ function CoordinateKeyDictionary() constructor {
 		} else {
 			show_debug_message("No such object.");
 		}
+	}
+	
+	static names = function ( ) {
+		return struct_get_names(contents);
+	}
+	
+	static erase = function ( ) {
+		contents = {};
 	}
 	
 	static keyify = function (_x, _y) {

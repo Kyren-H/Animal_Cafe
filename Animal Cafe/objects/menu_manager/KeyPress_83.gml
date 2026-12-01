@@ -1,0 +1,3 @@
+if (!loaded) {
+	NewOrContinueGame();
+}

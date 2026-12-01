@@ -1,3 +1,5 @@
+event_inherited();
+
 timer = noone;
 
 Interaction = function() {

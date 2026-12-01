@@ -110,7 +110,7 @@ function IsBlocked(_x, _y) {
 /// @param _x X-coordinate to look at.
 /// @param _y Y-coordinate to look at.
 function IsValid(_x, _y) {
-	var tilemap = layer_tilemap_get_id("Tile");
+	var tilemap = layer_tilemap_get_id(ACTIVE_MAP);
 	
 	var data = tilemap_get_at_pixel(tilemap, _x, _y);
 	// 9 is the only proper floor tile in the present tileset. Can alter this to a list check if we add more floors.

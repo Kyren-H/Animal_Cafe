@@ -25,7 +25,7 @@ if (!moving) {
 		tx = convertToGrid(x) + (dx * CELLSIZE);
 		ty = convertToGrid(y) + (dy * CELLSIZE);
 		
-		var data = tilemap_get_at_pixel(layer_tilemap_get_id("Tile"), tx, ty);
+		var data = tilemap_get_at_pixel(layer_tilemap_get_id(ACTIVE_MAP), tx, ty);
 		if ((data & tile_index_mask) == 8) {
 			if (floor_manager.furniture.get(tx, ty) == undefined) {
 				moving = true;

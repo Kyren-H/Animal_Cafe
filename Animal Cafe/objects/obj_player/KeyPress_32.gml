@@ -1,14 +1,23 @@
-var interact_target = instance_position(x + interactoffset_x, y + interactoffset_y, obj_customer);
-if (interact_target != noone) {
-	if (holding != noone) {
-		interact_target.Interaction(holding);
-		if (holding.tether != id) {
-			holding = noone;
+if (evening_manager.night_menu_open or evening_manager.placing_furniture) {
+	exit;
+}
+
+var interact_target = ds_list_create();
+var dslist = instance_position_list(x + interactoffset_x, y + interactoffset_y, obj_customer, interact_target, false);
+if (!ds_list_empty(interact_target)) {
+	for (var i = 0; i < ds_list_size(interact_target); i++) {
+		if (holding != noone) {
+			interact_target[| i].Interaction(holding);
+			if (holding.tether != id) {
+				holding = noone;
+			}
+		} else {
+			interact_target[| i].Interaction();
 		}
-	} else {
-		interact_target.Interaction();
 	}
+	ds_list_destroy(interact_target);
 } else {
+	ds_list_destroy(interact_target);
 	interact_target = instance_position(x + interactoffset_x, y + interactoffset_y, type_food);
 	if (interact_target != noone) {
 		interact_target.Interaction(id);

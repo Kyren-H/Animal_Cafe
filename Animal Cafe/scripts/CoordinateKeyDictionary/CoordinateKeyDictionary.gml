@@ -37,6 +37,14 @@ function CoordinateKeyDictionary() constructor {
 		}
 	}
 	
+	static remove_keyed = function (_xy) {
+		if (struct_exists(contents, _xy)) {
+			struct_remove(contents, _xy);
+		} else {
+			show_debug_message("No such object.");
+		}
+	}
+	
 	static names = function ( ) {
 		return struct_get_names(contents);
 	}

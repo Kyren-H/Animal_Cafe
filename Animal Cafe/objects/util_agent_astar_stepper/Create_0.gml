@@ -11,6 +11,7 @@ StartPath = function (pointer, objective, stepspeed) {
 	
 	if (path == undefined) {
 		show_debug_message("AAAAAAAAAAAAHHHHH!");
+	    return []; 
 	}
 
 	for (var i = 0; i < array_length(path); i++) {

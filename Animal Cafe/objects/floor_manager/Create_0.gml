@@ -3,6 +3,7 @@ furniture = new CoordinateKeyDictionary();
 
 // data structure -- id of the table object as a (stringified) key, array of chairs as value.
 tables = {};
+debug_cover = [];
 
 AddFurniture = function(_x, _y, pointer) {
 	//show_debug_message("Instantiating " + string(pointer) + " at " + string(convertToGrid(_x)) + ", " + string(convertToGrid(_y)));
@@ -53,4 +54,76 @@ AssignTable = function(_x, _y, pointer) {
 	}
 	//show_debug_message("--- Sequence Ended.")
 	//show_debug_message(string(tables));
+}
+
+RemoveFurniture = function (pointer) {
+	var _y = pointer.bbox_top + pointer.px_overlap;
+	var _x = pointer.bbox_left;
+
+	var coverage = [];
+
+	var width = pointer.bbox_right - pointer.bbox_left;
+	var height = (pointer.bbox_bottom - pointer.bbox_top) - pointer.px_overlap;
+
+	for (var py = 0; py < height; py += 32) {
+		for (var px = 0; px < width; px += 32) {
+			array_push(coverage, [_x + px, _y + py]);
+		}
+	}
+
+	for (var i = 0; i < array_length(coverage); i++) {
+		furniture.remove(coverage[i][0], coverage[i][1]);
+	}
+	
+	if (pointer.object_index == obj_table) {
+		struct_remove(tables, string(pointer.id));
+	}
+	
+	if (pointer.object_index == obj_chair) {
+		var names = struct_get_names(tables);
+		
+		for (var i = 0; i < array_length(names); i++) {
+			var table = names[i];
+			var chairs = tables[$ table];
+			if (!is_array(chairs)) {
+				continue;
+			}
+			
+			var index = array_get_index(chairs, pointer);
+			if (index != -1) {
+				array_delete(chairs, index, 1);
+			}
+		}
+	}
+}
+
+GetFootprint = function (pointer, _x, _y, index = 0) {
+	var coverage = [];
+
+	var obj = instance_exists(pointer) ? pointer.object_index : pointer;
+	var sprite = object_get_sprite(obj);
+	var width = sprite_get_width(sprite);
+	var height = sprite_get_height(sprite) - global.Placeable_Furniture[$ object_get_name(obj)][$ "Offset"][1];
+	var originx = _x - sprite_get_xoffset(sprite);
+	var originy = _y - sprite_get_yoffset(sprite) + global.Placeable_Furniture[$ object_get_name(obj)][$ "Offset"][1];
+
+	for (var py = 0; py < height; py += CELLSIZE) {
+		for (var px = 0; px < width; px += CELLSIZE) {
+			array_push(coverage, [originx + px, originy + py]);
+		}
+	}
+	debug_cover = coverage;
+	return coverage;
+}
+
+GetAnyInArea = function (array) {
+	var count = array_length(array);
+	var output = [];
+	for (var i = 0; i < count; i++) {
+		var tryget = furniture.get(array[i][0], array[i][1]);
+		if (tryget != undefined) {
+			array_push(output, tryget);
+		}
+	}
+	return output;
 }

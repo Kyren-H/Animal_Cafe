@@ -13,4 +13,9 @@ Traverse = function(pointer, target, callbk) {
 
 InitializePathing = function(pointer, target) {
 	path = agent_astar.StartPath(pointer, target, 0.5);
+	
+	if (array_length(path) == 0) {
+		parent.InvalidPathHandler();
+		instance_destroy();
+	}
 }

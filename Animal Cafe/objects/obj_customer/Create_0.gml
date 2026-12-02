@@ -7,7 +7,7 @@ served = false;
 has_paid = false;
 
 MoveTo = function(target, callback) {
-	//show_debug_message("MOVING");
+	show_debug_message("MOVING");
 	navigator = instance_create_layer(0, 0, "Instances", util_navigator);
 	navigator.Traverse(id, target, callback);
 }
@@ -30,4 +30,8 @@ Interaction = function(object = noone) {
 		show_debug_message(strategic_layer_manager.money);
 		has_paid = true;
 	}
+}
+
+InvalidPathHandler = function() {
+	day_manager.Customer_InvalidPathRemoval(id);
 }

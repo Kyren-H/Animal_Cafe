@@ -1,10 +1,12 @@
 Save = function () {
 	var money = strategic_layer_manager.money;
-	var day = strategic_layer_manager.day
+	var day = strategic_layer_manager.day;
+	var is_night = evening_manager.is_night;
 	
 	var data = {
 		"day"       : day,
 		"money"     : money,
+		"is_night"  : is_night,
 		"expansion" : "exp0",
 		"furniture" : ListifyFurniture()
 	}
@@ -15,6 +17,7 @@ Save = function () {
 Load = function (callback) {
 	var data = LoadFromJSON();
 	strategic_layer_manager.day = data[$ "day"];
+	evening_manager.is_night = data[$ "is_night"];
 	strategic_layer_manager.money = data[$ "money"];
 	global.active_tilemap = data[$ "expansion"];
 	

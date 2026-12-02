@@ -9,3 +9,7 @@ NewOrContinueGame = function () {
 	
 	gotoblack = true;
 }
+
+BackToMenu = function () {
+	loaded = false;
+}

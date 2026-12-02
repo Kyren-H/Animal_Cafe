@@ -9,9 +9,6 @@ rampup = 0;
 open_tables = noone;
 closed_tables = {};
 
-alarm[1] = 60;
-alarm[2] = 120;
-
 CustomerOrder = function(pointer) {
 	pointer.order = struct_get_names(global.Menu)[irandom(array_length(struct_get_names(global.Menu)) - 1)];
 }
@@ -23,6 +20,8 @@ CustomerExit = function(pointer) {
 InitializeTables = function() {
 	open_tables = struct_get_names(floor_manager.tables);
 	is_day = true;
+	alarm[1] = 60;
+	alarm[2] = 120;
 }
 
 ReturnTable = function(key) {
@@ -34,26 +33,51 @@ ReturnTable = function(key) {
 
 CreateTable = function() {
 	if (array_length(open_tables) > 0) {
-		table_index = irandom(array_length(open_tables) - 1);
-		table_id = open_tables[table_index];
+		var table_index = irandom(array_length(open_tables) - 1);
+		var table_id = open_tables[table_index];
+		array_delete(open_tables, table_index, 1);
 	
 		closed_tables[$ table_id] = [];
-	
-		number_of_customers = irandom_range(1, array_length(floor_manager.tables[$ table_id]));
+		var number_of_customers = irandom_range(1, array_length(floor_manager.tables[$ table_id]));
+		
+		var spawned = [];
 		for (var i = 0; i < number_of_customers; i++) {
-			//show_debug_message("TABLED");
-			customer = instance_create_layer(convertToGrid(obj_entrance.x), convertToGrid(obj_entrance.y - CELLSIZE), "Customers", obj_customer);
-			customer.MoveTo(floor_manager.tables[$ table_id][i], CustomerOrder);
+			var customer = instance_create_layer(convertToGrid(obj_entrance.x), convertToGrid(obj_entrance.y - CELLSIZE), "Customers", obj_customer);
 			array_push(closed_tables[$ table_id], customer);
+			array_push(spawned, customer);
+		}
+		for (var i = 0; i < array_length(spawned); i++) {
+			if (instance_exists(spawned[i])) {
+				spawned[i].MoveTo(floor_manager.tables[$ table_id][i], CustomerOrder);
+			}
 		}
 		
 		if (alarm[1] <= 0) {
 			alarm[1] = 60;
 		}
 		
-		array_delete(open_tables, table_index, 1);
-		
 	} else {
 		//show_debug_message("No Open Tables");
 	}
+}
+
+Customer_InvalidPathRemoval = function (customer_pointer) {
+	var tables = struct_get_names(closed_tables);
+	for (var i = 0; i < array_length(tables); i++) {
+		var group = closed_tables[$ tables[i]];
+		var customer = array_get_index(group, customer_pointer);
+		if (customer != -1) {
+			array_delete(group, customer, 1);
+			
+			if (array_length(group) == 0) {
+				ReturnTable(tables[i]);
+			}
+			break;
+		}
+	}
+	
+	if (instance_exists(customer_pointer.navigator)) {
+		instance_destroy(customer_pointer.navigator);
+	}
+	instance_destroy(customer_pointer);
 }

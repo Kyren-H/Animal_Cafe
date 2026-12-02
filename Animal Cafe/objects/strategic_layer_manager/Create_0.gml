@@ -1,6 +1,11 @@
 money = 0;
 day = 1;
 
+unlocked_recipes = [
+	"Cagel",
+	"Koissant"
+];
+
 TransitionToNight = function() {
 	evening_manager.is_night = true;
 }

@@ -29,7 +29,7 @@
           -3,5,1,3,-26,8,1,9,-12,-2147483648,-3,5,1,3,-26,8,1,9,-12,-2147483648,-3,5,1,3,-26,8,1,9,-12,-2147483648,
           -3,5,2,3,10,-11,11,-2,6,-11,11,2,4,9,-12,-2147483648,-25,5,-18,-2147483648,-25,5,-18,-2147483648,-25,
           5,-8,-2147483648,
-        ],"TileDataFormat":1,},"tilesetId":{"name":"exTileSet","path":"tilesets/exTileSet/exTileSet.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
+        ],"TileDataFormat":1,},"tilesetId":{"name":"exTileSet","path":"tilesets/exTileSet/exTileSet.yy",},"userdefinedDepth":false,"visible":false,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"exp1","depth":400,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"exp1","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":24,"SerialiseWidth":43,"TileCompressedData":[
           -311,-2147483648,-4,5,-17,2,-4,5,-18,-2147483648,-3,5,1,3,-17,1,1,9,-3,5,-18,-2147483648,-3,5,1,3,-17,
           7,1,9,-3,5,-18,-2147483648,-3,5,1,3,-17,8,1,9,-3,5,-18,-2147483648,-3,5,1,3,-17,8,1,9,-3,5,-18,-2147483648,
@@ -46,7 +46,7 @@
           -5,5,1,3,-13,8,1,9,-5,5,-18,-2147483648,-5,5,1,3,-13,8,1,9,-5,5,-18,-2147483648,-5,5,1,3,-13,8,1,9,-5,
           5,-18,-2147483648,-5,5,1,3,-13,8,1,9,-5,5,-18,-2147483648,-5,5,2,3,10,-9,11,-2,6,2,4,9,-5,5,-18,-2147483648,
           -25,5,-18,-2147483648,-25,5,-18,-2147483648,-25,5,-8,-2147483648,
-        ],"TileDataFormat":1,},"tilesetId":{"name":"exTileSet","path":"tilesets/exTileSet/exTileSet.yy",},"userdefinedDepth":false,"visible":false,"x":0,"y":0,},
+        ],"TileDataFormat":1,},"tilesetId":{"name":"exTileSet","path":"tilesets/exTileSet/exTileSet.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":15.0,"animationSpeedType":0,"colour":4278190080,"depth":600,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
   ],
   "name":"RESTAURANT",

@@ -5,7 +5,8 @@ placing_furniture = false;
 furniture_options = struct_get_names(global.Placeable_Furniture);
 selected_furniture = 0;
 placement_delay_frame = false;
-debug_coords = [];
+
+upgrade_button_text_override = "";
 
 selected_button = 0;
 GUI_buttons = [
@@ -20,7 +21,9 @@ GUI_buttons = [
 	{
 		label: "Upgrade Shop Size",
 		action: function() {
-			show_debug_message("BROKE");
+			var results = ExpansionLevelUp();
+			upgrade_button_text_override = results[1];
+			alarm[0] = 90;
 		}
 	},
 	{

@@ -2,12 +2,13 @@ Save = function () {
 	var money = strategic_layer_manager.money;
 	var day = strategic_layer_manager.day;
 	var is_night = evening_manager.is_night;
+	var expansion = global.expansion_level;
 	
 	var data = {
 		"day"       : day,
 		"money"     : money,
 		"is_night"  : is_night,
-		"expansion" : "exp0",
+		"expansion" : expansion,
 		"furniture" : ListifyFurniture()
 	}
 	
@@ -19,7 +20,7 @@ Load = function (callback) {
 	strategic_layer_manager.day = data[$ "day"];
 	evening_manager.is_night = data[$ "is_night"];
 	strategic_layer_manager.money = data[$ "money"];
-	global.active_tilemap = data[$ "expansion"];
+	Expand(data[$ "expansion"]);
 	
 	array_foreach(data[$ "furniture"], function (value) {
 		var iobject = instance_create_layer(value[$ "x"], value[$ "y"], "Instances", asset_get_index(value[$ "obj"]));

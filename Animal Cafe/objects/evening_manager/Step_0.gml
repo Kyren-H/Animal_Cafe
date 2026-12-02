@@ -45,7 +45,7 @@ if (placing_furniture) {
 	}
 	
 	if (keyboard_check_pressed(ord("R")) && global.Placeable_Furniture[$ item][$ "Rotating"]) {
-		ghost_direction = (ghost_direction + 1) mod global.Placeable_Furniture[$ item][$ "Reference"].image_number;
+		ghost_direction = (ghost_direction + 1) mod sprite_get_number(object_get_sprite(global.Placeable_Furniture[$ item][$ "Reference"]));
 	}
 	
 	var playerpointx = obj_player.x + obj_player.interactoffset_x;

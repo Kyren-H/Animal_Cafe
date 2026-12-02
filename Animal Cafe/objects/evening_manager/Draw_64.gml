@@ -4,10 +4,10 @@ var dw = display_get_gui_width();
 var dh = display_get_gui_height();
 
 if (night_menu_open && !placing_furniture) {
-	var menux = dw/4;
-	var menuy = dh/4;
+	var menux = dw/8;
+	var menuy = dh/6;
 	var menuw = 200;
-	var menuh = 400;
+	var menuh = 540;
 	var buttonw = 160;
 	var buttonh = 60;
 	var button_gap = 40;
@@ -18,14 +18,30 @@ if (night_menu_open && !placing_furniture) {
 	
 	draw_set_alpha(1);
 	for (var i = 0; i < array_length(GUI_buttons); i++) {
-		var button_y = menuy + (i * buttonh) + button_gap;
+		var button_y = menuy + button_gap + (i * (buttonh + button_gap));
 		var selected = (i == selected_button);
 		
 		draw_set_color(selected ? c_ltgrey : c_grey);
 		draw_rectangle(menux + button_gap, button_y, menux + buttonw, button_y + buttonh, false);
 		
 		draw_set_color(c_black);
-		draw_text(menux + button_gap, button_y + 30, GUI_buttons[i].label);
+		if (GUI_buttons[i].label == "Upgrade Shop Size") {
+			if (string_length(upgrade_button_text_override) > 0) {
+				draw_text(menux + button_gap, button_y + 30, upgrade_button_text_override);
+			} else {
+				draw_text(menux + button_gap, button_y + 30, GUI_buttons[i].label);
+			}
+			draw_set_color(c_ltgray);
+			var subbuttonw = 80;
+			var subbuttonh = 20;
+			draw_rectangle(menux + button_gap + subbuttonw/2, button_y + buttonh/2 + 20, menux + button_gap + subbuttonw, button_y + buttonh/2 + subbuttonh + 20, false);
+			draw_set_color(c_black);
+			draw_text(menux + button_gap + subbuttonw/2, button_y + buttonh/2 + 20, (global.expansion_level != array_length(global.expansion_layers) - 1) ?
+				"$" + string(global.expansion_cost[global.expansion_level + 1]) :
+				"Max");
+		} else {
+			draw_text(menux + button_gap, button_y + 30, GUI_buttons[i].label);
+		}
 	}
 	
 	draw_set_color(c_black);

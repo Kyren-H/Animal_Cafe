@@ -1,7 +1,3 @@
-if (array_length(debug_coords) > 0) {
-	draw_sprite(spr_TESTDISPLAY, 0, debug_coords[0], debug_coords[1]);
-}
-
 if (is_night && placing_furniture) {
 	var item = furniture_options[selected_furniture];
 	var sprite = object_get_sprite(global.Placeable_Furniture[$ item][$ "Reference"]);

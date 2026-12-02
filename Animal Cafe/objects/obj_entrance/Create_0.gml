@@ -1,1 +1,1 @@
-depth = -bbox_bottom;
+depth = -9999;

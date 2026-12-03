@@ -29,7 +29,7 @@ GUI_buttons = [
 	{
 		label: "Hire Employees",
 		action: function() {
-			show_debug_message("BROKE");
+			employee_manager.RegisterEmployee("Server");
 		}
 	},
 	{

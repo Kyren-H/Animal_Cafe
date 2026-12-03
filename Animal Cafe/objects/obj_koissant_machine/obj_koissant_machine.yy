@@ -14,8 +14,8 @@
     "path":"folders/Objects.yy",
   },
   "parentObjectId":{
-    "name":"type_furniture",
-    "path":"objects/type_furniture/type_furniture.yy",
+    "name":"type_machine",
+    "path":"objects/type_machine/type_machine.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

@@ -3,12 +3,14 @@ Save = function () {
 	var day = strategic_layer_manager.day;
 	var is_night = evening_manager.is_night;
 	var expansion = global.expansion_level;
+	var employees = employee_manager.data_employees;
 	
 	var data = {
 		"day"       : day,
 		"money"     : money,
 		"is_night"  : is_night,
 		"expansion" : expansion,
+		"employees" : employees,
 		"furniture" : ListifyFurniture()
 	}
 	
@@ -20,6 +22,7 @@ Load = function (callback) {
 	strategic_layer_manager.day = data[$ "day"];
 	evening_manager.is_night = data[$ "is_night"];
 	strategic_layer_manager.money = data[$ "money"];
+	employee_manager.data_employees = data[$ "employees"];
 	Expand(data[$ "expansion"]);
 	
 	array_foreach(data[$ "furniture"], function (value) {

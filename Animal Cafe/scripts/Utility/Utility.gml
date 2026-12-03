@@ -1,6 +1,11 @@
 #macro CELLSIZE 32 // Grid cell size in pixels.
 #macro ACTIVE_MAP global.active_tilemap
 
+enum AISTATES {
+	IDLE,
+	BUSY
+}
+
 global.expansion_layers = ["exp0", "exp1", "exp2"];
 global.expansion_cost = [0, 300, 600];
 global.expansion_level = 0;

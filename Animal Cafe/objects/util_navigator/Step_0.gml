@@ -1,3 +1,5 @@
+if (pause) exit;
+
 if (tx == noone && ty == noone && array_length(path) > 0) {
 	tx = path[0][0];
 	ty = path[0][1];
@@ -18,7 +20,9 @@ if (distance < 1) {
 		if (is_method(callback)) {
 			callback(parent);
 		}
-		instance_destroy();
+		if (!permanent) {
+			instance_destroy();
+		}
 	}
 } else {
 	parent.x = lerp(parent.x, tx, 0.33);

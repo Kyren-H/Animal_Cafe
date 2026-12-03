@@ -39,3 +39,14 @@ global.Placeable_Furniture = {
 		"Type"		: "Floor"
 	}
 }
+
+global.EmployeeData = {
+	"Chef"	: {
+		"Reference" : obj_employee_chef,
+		"Wage"		: 50
+	},
+	"Server": {
+		"Reference" : obj_employee_server,
+		"Wage"		: 30
+	}
+}

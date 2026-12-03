@@ -1,6 +1,8 @@
 event_inherited();
 timer = noone;
 
+can_make = ["Cagel"];
+
 Interaction = function() {
 	if (timer == noone) {
 		timer = instance_create_layer(x, y, "Instances", util_timer);

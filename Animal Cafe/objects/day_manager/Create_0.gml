@@ -10,7 +10,9 @@ open_tables = noone;
 closed_tables = {};
 
 CustomerOrder = function(pointer) {
-	pointer.order = struct_get_names(global.Menu)[irandom(array_length(struct_get_names(global.Menu)) - 1)];
+	var order = struct_get_names(global.Menu)[irandom(array_length(struct_get_names(global.Menu)) - 1)];
+	pointer.order = order;
+	employee_manager.AddTask("Server", order, pointer, noone);
 }
 
 CustomerExit = function(pointer) {

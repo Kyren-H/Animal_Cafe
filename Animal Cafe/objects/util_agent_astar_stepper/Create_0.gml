@@ -1,4 +1,4 @@
-StartPath = function (pointer, objective, stepspeed) {
+StartPath = function (pointer, objective, trim) {
 	var steps = [];
 	
 	var start_x = convertToGrid(pointer.bbox_left);
@@ -18,6 +18,10 @@ StartPath = function (pointer, objective, stepspeed) {
 		var stepcoords = string_split(path[i], "_");
 		array_push(steps, stepcoords);
 	}
-	
-	return steps;
+	if (trim == false) {
+		return steps;
+	} else {
+		var laststep = array_pop(steps);
+		return [steps, laststep];
+	}
 }

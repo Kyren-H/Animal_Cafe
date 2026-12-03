@@ -1,25 +1,37 @@
 navigator = noone;
 timer = noone;
 order = noone;
-held = noone;
+holding = noone;
 gots = false;
 served = false;
 has_paid = false;
 
+AI_claim = noone;
+PlayerInterventionCallback = noone;
+
 MoveTo = function(target, callback) {
-	show_debug_message("MOVING");
 	navigator = instance_create_layer(0, 0, "Instances", util_navigator);
 	navigator.Traverse(id, target, callback);
 }
 
-Interaction = function(object = noone) {
+Interaction = function(pointer, object = noone) {
+	if (pointer.object_index == obj_player && AI_claim != noone) {
+		if (is_method(PlayerInterventionCallback)) PlayerInterventionCallback();
+		AI_claim = noone;
+		PlayerInterventionCallback = noone;
+	}
+	
 	if (gots == false && object != noone) {
+		if (pointer.object_index == obj_player) {
+			employee_manager.CancelTask(id);
+		}
+		
 		if (object.object_index == global.Menu[$ order][$ "Reference"]) {
-			held = object;
-			held.tether = id;
+			holding = object;
+			holding.tether = id;
 			gots = true;
 			timer = instance_create_layer(x, y, "Instances", util_timer);
-			timer.InitializeTime(180, function(pointer = id, food = held) {
+			timer.InitializeTime(180, function(pointer = id, food = holding) {
 				pointer.served = true;
 				pointer.timer = noone;
 				instance_destroy(food);

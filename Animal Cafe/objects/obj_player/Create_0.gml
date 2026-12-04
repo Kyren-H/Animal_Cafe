@@ -1,5 +1,7 @@
 holding = noone;
 moving = false;
+production_movement_lock = false;
+
 tx = x;
 ty = y;
 

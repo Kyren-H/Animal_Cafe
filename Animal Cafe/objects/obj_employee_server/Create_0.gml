@@ -157,3 +157,7 @@ Clear = function() {
 Leave = function() {
 	instance_destroy();
 }
+
+InvalidPathHandler = function() {
+	Clear();
+}

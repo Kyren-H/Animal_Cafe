@@ -1,4 +1,4 @@
-if (evening_manager.night_menu_open or evening_manager.placing_furniture) {
+if (evening_manager.night_menu_open or evening_manager.placing_furniture or production_movement_lock) {
 	exit;
 }
 

@@ -1,6 +1,6 @@
 depth = -bbox_bottom - 8;
 
-if (!evening_manager.night_menu_open) {
+if (!evening_manager.night_menu_open && !production_movement_lock) {
 	// Input
 	var ix = keyboard_check(vk_right) - keyboard_check(vk_left);
 	var iy = keyboard_check(vk_down) - keyboard_check(vk_up);

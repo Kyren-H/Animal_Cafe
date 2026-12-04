@@ -1,0 +1,23 @@
+if (player_producing) {
+	if (request_delay_frame) {
+		request_delay_frame = false;
+		exit;
+	}
+	
+	var item = can_make[selected_food];
+	
+	if (keyboard_check_pressed(ord("Q"))) {
+		selected_food = ((selected_food - 1) + array_length(can_make)) mod array_length(can_make);
+	}
+	
+	if (keyboard_check_pressed(ord("E"))) {
+		selected_food = (selected_food + 1) mod array_length(can_make);
+	}
+	
+	if (keyboard_check_pressed(vk_space)) {
+		Produce(producer, item);
+		producer.production_movement_lock = false;
+		player_producing = false;
+		AI_claim = noone;
+	}
+}

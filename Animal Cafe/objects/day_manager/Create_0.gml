@@ -10,9 +10,15 @@ open_tables = noone;
 closed_tables = {};
 
 CustomerOrder = function(pointer) {
-	var order = struct_get_names(global.Menu)[irandom(array_length(struct_get_names(global.Menu)) - 1)];
+	var order = global.Unlocked_Menu[irandom(array_length(global.Unlocked_Menu) - 1)];
 	pointer.order = order;
-	employee_manager.AddTask("Server", order, pointer, noone);
+	var context = {order: order, customer: pointer};
+	show_debug_message(string(context));
+	employee_manager.AddTask("Chef", order, noone, method(context, function() {
+		show_debug_message(order + " " + string(customer));
+		show_debug_message("--- COOKING PROGRESSING TO DELIVERY");
+		employee_manager.AddTask("Server", order, customer, noone);
+	}));
 }
 
 CustomerExit = function(pointer) {

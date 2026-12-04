@@ -4,24 +4,55 @@ if (keyboard_check_pressed(vk_tab)) {
 	if (placing_furniture) {
 		placing_furniture = false;
 		night_menu_open = true;
+	} else if (screen != "main") {
+		screen = "main";
 	} else {
 		night_menu_open = !night_menu_open;
 	}
 }
 
 if (night_menu_open && !placing_furniture) {
-	var options = array_length(GUI_buttons);
+	if (screen = "main") {
+		var options = array_length(GUI_buttons);
 	
-	if (keyboard_check_pressed(vk_down)) {
-		selected_button = (selected_button + 1) mod options;
-	}
-	if (keyboard_check_pressed(vk_up)) {
-		selected_button = ((selected_button - 1) + options) mod options;
-	}
-	if (keyboard_check_pressed(vk_space)) {
-		var button = GUI_buttons[selected_button];
-		if (is_method(button.action)) {
-			method(id, button.action)();
+		if (keyboard_check_pressed(vk_down)) {
+			selected_button = (selected_button + 1) mod options;
+		}
+		if (keyboard_check_pressed(vk_up)) {
+			selected_button = ((selected_button - 1) + options) mod options;
+		}
+		if (keyboard_check_pressed(vk_space)) {
+			var button = GUI_buttons[selected_button];
+			if (is_method(button.action)) {
+				method(id, button.action)();
+			}
+		}
+	} else {
+		var rows = (screen == "recipes") ? array_length(recipes) : array_length(employee_types);
+		
+		if (keyboard_check_pressed(vk_down)) {
+			submenu_selected = (submenu_selected + 1) mod rows;
+		}
+		if (keyboard_check_pressed(vk_up)) {
+			submenu_selected = (submenu_selected - 1 + rows) mod rows;
+		}
+		if (screen = "recipes") {
+			if (keyboard_check_pressed(vk_space)) {
+				menu_text_override = UnlockRecipe(recipes[submenu_selected]);
+				alarm[1] = 120;
+			}
+		} else {
+			var type = employee_types[submenu_selected];
+			if (keyboard_check_pressed(vk_right)) {
+				employee_manager.RegisterEmployee(type);
+				
+				strategic_layer_manager.money -= global.EmployeeData[$ type][$ "Wage"];
+			}
+			if (keyboard_check_pressed(vk_left)) {
+				employee_manager.FireEmployee(type);
+				
+				strategic_layer_manager.money += global.EmployeeData[$ type][$ "Wage"];
+			}
 		}
 	}
 }
@@ -57,18 +88,22 @@ if (placing_furniture) {
 		var sprite = object_get_sprite(global.Placeable_Furniture[$ item][$ "Reference"]);
 		var sprw = sprite_get_width(sprite);
 		var sprh = sprite_get_height(sprite);
-		targety += 32;
+		targety += CELLSIZE;
 		
 		if (obj_player.interactoffset_x < 0) {
-			targetx -= 32; //sprw - 32;
+			targetx -= CELLSIZE; //sprw - CELLSIZE;
 		}
 		if (obj_player.interactoffset_y > 0) {
-			targety += 32; //sprh - 32;
+			targety += CELLSIZE; //sprh - CELLSIZE;
 		}
 	}
 	
 	if (global.Placeable_Furniture[$ item][$ "Name"] == "Counter") {
 		targety += 32;
+	}
+	
+	if (global.Placeable_Furniture[$ item][$ "Name"] == "Cagel Machine" || global.Placeable_Furniture[$ item][$ "Name"] == "Koissant Machine") {
+		targety += global.Placeable_Furniture[$ item][$ "Offset"][1];
 	}
 	
 	ghost_x = lerp(ghost_x, targetx, 0.33);

@@ -33,7 +33,7 @@ if(hover != -1 and hover == selected and left_click){
 			if(has_end) {
 				show_debug_message("STILL ON GOING WORK");
 			} else {
-				room_goto(RESTAURANT);
+				room_goto(RESTAURANT_high);
 			}
 			break;
 		case 1: 

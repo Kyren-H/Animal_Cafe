@@ -1,16 +1,22 @@
 Save = function () {
 	var money = strategic_layer_manager.money;
 	var day = strategic_layer_manager.day;
+	var warnings = strategic_layer_manager.warnings;
+	var loan = strategic_layer_manager.loan_principle;
 	var is_night = evening_manager.is_night;
 	var expansion = global.expansion_level;
 	var employees = employee_manager.data_employees;
+	var unlocked = global.Unlocked_Menu;
 	
 	var data = {
 		"day"       : day,
 		"money"     : money,
+		"loan"		: loan,
+		"warnings"	: warnings,
 		"is_night"  : is_night,
 		"expansion" : expansion,
 		"employees" : employees,
+		"unlocked"	: unlocked,
 		"furniture" : ListifyFurniture()
 	}
 	
@@ -18,11 +24,18 @@ Save = function () {
 }
 
 Load = function (callback) {
-	var data = LoadFromJSON();
+	var data = LoadFromJSON();	
+	
+	floor_manager.furniture.erase();
+	floor_manager.tables = {};
+	
 	strategic_layer_manager.day = data[$ "day"];
 	evening_manager.is_night = data[$ "is_night"];
 	strategic_layer_manager.money = data[$ "money"];
+	strategic_layer_manager.warnings = data[$ "warnings"];
+	strategic_layer_manager.loan_principle = data[$ "loan"];
 	employee_manager.data_employees = data[$ "employees"];
+	global.Unlocked_Menu = data[$ "unlocked"];
 	Expand(data[$ "expansion"]);
 	
 	array_foreach(data[$ "furniture"], function (value) {

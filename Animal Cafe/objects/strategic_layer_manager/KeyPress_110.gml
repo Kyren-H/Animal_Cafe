@@ -1,0 +1,1 @@
+global.Unlocked_Menu = struct_get_names(global.Menu);

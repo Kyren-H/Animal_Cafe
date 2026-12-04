@@ -9,8 +9,8 @@ Register = function() {
 	var width = bbox_right - bbox_left;
 	var height = (bbox_bottom - bbox_top) - px_overlap;
 
-	for (var py = 0; py < height; py += 32) {
-		for (var px = 0; px < width; px += 32) {
+	for (var py = 0; py < height; py += CELLSIZE) {
+		for (var px = 0; px < width; px += CELLSIZE) {
 			array_push(coverage, [_x + px, _y + py]);
 		}
 	}

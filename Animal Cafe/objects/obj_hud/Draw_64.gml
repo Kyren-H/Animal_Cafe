@@ -12,7 +12,8 @@ var money_scale = 1.5 + money_pop * 0.05;
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_colour(col_money);
-draw_text_transformed(money_x + money_w / 2, money_y + money_h / 2, "$" + string(shown_money), money_scale, money_scale, 0);
+//draw_text_transformed(money_x + money_w / 2, money_y + money_h / 2, "$" + string(shown_money), money_scale, money_scale, 0);
+DrawCoinsAdv(money_x, money_y, shown_money, 1/4, money_scale, money_w / 4, money_h / 2);
 
 // ----------------------------
 //        CONTROL BOX

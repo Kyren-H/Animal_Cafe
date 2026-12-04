@@ -65,8 +65,8 @@ RemoveFurniture = function (pointer) {
 	var width = pointer.bbox_right - pointer.bbox_left;
 	var height = (pointer.bbox_bottom - pointer.bbox_top) - pointer.px_overlap;
 
-	for (var py = 0; py < height; py += 32) {
-		for (var px = 0; px < width; px += 32) {
+	for (var py = 0; py < height; py += CELLSIZE) {
+		for (var px = 0; px < width; px += CELLSIZE) {
 			array_push(coverage, [_x + px, _y + py]);
 		}
 	}

@@ -11,8 +11,8 @@
   "name":"type_machine",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Types",
+    "path":"folders/Objects/Types.yy",
   },
   "parentObjectId":{
     "name":"type_furniture",

@@ -16,7 +16,7 @@ Interaction = function(pointer) {
 		var otherfood = pointer.holding;
 		otherfood.tether = noone;
 		otherfood.x = convertToGrid(otherfood.x);
-		otherfood.y = convertToGrid(otherfood.y + 32);
+		otherfood.y = convertToGrid(otherfood.y + CELLSIZE);
 		pointer.holding = noone;
 	}
 	

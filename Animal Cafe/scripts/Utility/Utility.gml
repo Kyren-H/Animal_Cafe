@@ -62,3 +62,21 @@ function ExpansionLevelUp() {
 function convertToGrid(input_coordinate) {
 	return int64(floor(input_coordinate / CELLSIZE) * CELLSIZE); 
 }
+
+function DrawCoins(_x, _y, amount, scale) {
+	draw_sprite_ext(spr_coin, 0, _x, _y, scale, scale, 0, c_white, 1);
+	draw_text(_x + (sprite_get_width(spr_coin) * scale) + 1, _y, string(amount));
+}
+
+function DrawCoinsAdv(_x, _y, amount, scale, txtscale, txtadjustx, txtadjusty) {
+	draw_sprite_ext(spr_coin, 0, _x, _y, scale, scale, 0, c_white, 1);
+	draw_text_transformed(_x + (sprite_get_width(spr_coin) * scale) + txtadjustx, _y + txtadjusty, string(amount), txtscale, txtscale, 0);
+}
+
+function DrawFittedSprite(sprite, _x, _y, size) {
+	var biggest_dimension = max(sprite_get_width(sprite), sprite_get_height(sprite));
+	var scale = size / biggest_dimension;
+	var offsetx = (sprite_get_xoffset(sprite) - (sprite_get_width(sprite) * 0.5)) * scale;
+	var offsety = (sprite_get_yoffset(sprite) - (sprite_get_height(sprite) * 0.5)) * scale;
+	draw_sprite_ext(sprite, 0, _x + offsetx, _y + offsety, scale, scale, 0, c_white, 1);
+}

@@ -11,6 +11,7 @@ tasks = [];
 primarytask = noone;
 
 Task = function(task) {
+	show_debug_message("SERVER TASK customer = " + string(task.customer) + " exists=" + string(instance_exists(task.customer)));
 	show_debug_message("TASK RECIEVED");
 	array_push(tasks, task);
 	
@@ -26,6 +27,7 @@ Task = function(task) {
 
 TaskFinish = function(task) {
 	show_debug_message("TASK FINISHED");
+	navigator.Cancel();
 	if (is_method(primarytask.callback)) primarytask.callback();
 	
 	Clear();
@@ -51,11 +53,10 @@ BeginDelivery = function() {
 }
 
 MoveTo = function(target, callback) {
-	if (navigator == noone) {
+	if (!instance_exists(navigator)) {
 		navigator = instance_create_layer(0, 0, "Instances", util_navigator);
 		navigator.permanent = true;
 	}
-	navigator.pause = false;
 	navigator.Traverse(id, target, callback, true);
 }
 
@@ -63,16 +64,17 @@ InteractFood = function() {
 	if (instance_exists(AIclaims)) {
 		AIclaims.Interaction(id);
 	}
-	
+	show_debug_message("HOLDING (POST INTERACTION WITH FOOD) ->" + string(holding));
 	MoveTo(primarytask.customer, InteractCustomer);
 }
 
 InteractCustomer = function() {
+	show_debug_message("HOLDING (PRE INTERACTION WITH CUSTOMER) ->" + string(holding));
 	primarytask.customer.Interaction(id, holding);
-	if (holding.tether != id) {
+	if (holding != noone && holding.tether != id) {
 		holding = noone;
 	}
-	
+
 	TaskFinish(primarytask);
 }
 
@@ -114,7 +116,7 @@ InteractCounter = function() {
 Drop = function() {
 	holding.tether = noone;
 	holding.x = convertToGrid(holding.x);
-	holding.y = convertToGrid(holding.y + 32);
+	holding.y = convertToGrid(holding.y + CELLSIZE);
 	holding = noone;
 }
 
@@ -122,7 +124,7 @@ Pause = function(pointer) {
 	if (primarytask != noone && instance_exists(primarytask.customer)) {
 		employee_manager.AddTask(primarytask.type, primarytask.item, primarytask.customer, primarytask.callback);
 	}
-	
+
 	Clear();
 }
 
@@ -141,13 +143,11 @@ Clear = function() {
 	if (instance_exists(holding) && holding.tether == id) {
 		returning_hold = true;
 		TryReturnToCounter(holding);
+	} else {
+		primarytask = noone;
+		tasks = [];
 	}
 	alarm[0] = -1;
-	
-	navigator.pause = true;
-
-	primarytask = noone;
-	tasks = [];
 	
 	if (!returning_hold) {
 		state = AISTATES.IDLE;
@@ -159,5 +159,5 @@ Leave = function() {
 }
 
 InvalidPathHandler = function() {
-	Clear();
+	Pause(id);
 }

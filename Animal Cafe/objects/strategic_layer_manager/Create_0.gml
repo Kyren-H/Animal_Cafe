@@ -1,10 +1,11 @@
-money = 0;
-day = 1;
+loan_principle = 3000;
+loan_payment = 75;
+max_warnings = 2;
+warnings = 0;
+warning_popup = false;
 
-unlocked_recipes = [
-	"Cagel",
-	"Koissant"
-];
+money = 400;
+day = 1;
 
 TransitionToNight = function() {
 	evening_manager.is_night = true;
@@ -13,6 +14,22 @@ TransitionToNight = function() {
 
 TransitionToDay = function() {
 	day++;
+	
+	money -= NightlyCost();
+	
+	if (money < loan_payment) {
+		warnings++;
+		warning_popup = true;
+		alarm[1] = 120;
+	}
+	
+	loan_principle -= loan_principle;
+	
+	if (warnings > max_warnings) {
+		GameOver();
+		exit;
+	}
+	
 	day_manager.InitializeTables();
 	employee_manager.OnDayStart();
 	alarm[0] = alarmtime * game_get_speed(gamespeed_fps);
@@ -22,4 +39,19 @@ StartDay = function() {
 	day_manager.InitializeTables();
 	employee_manager.OnDayStart();
 	alarm[0] = alarmtime * game_get_speed(gamespeed_fps);
+}
+
+NightlyCost = function() {
+	var cost = 0;
+	var employees = employee_manager.data_employees;
+	for (var i = 0; i < array_length(employees); i++) {
+		cost += global.EmployeeData[$ employees[i].type][$ "Wage"];
+	}
+
+	cost += loan_payment;
+	return cost;
+}
+
+GameOver = function() {
+	room_goto(ENDROOM);
 }

@@ -1,6 +1,6 @@
 if (order != noone && gots == false) {
 	var bx = x + 16;
-	var by = y - 32;
+	var by = y - CELLSIZE;
 	
 	// Draw the box.
 	draw_set_color(c_white);
@@ -13,7 +13,7 @@ if (order != noone && gots == false) {
 
 if (served == true && has_paid == false) {
 	var bx = x + 16;
-	var by = y - 32;
+	var by = y - CELLSIZE;
 	
 	// Draw the box.
 	draw_set_color(c_white);

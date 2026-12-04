@@ -10,8 +10,8 @@
   "name":"type_food",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Types",
+    "path":"folders/Objects/Types.yy",
   },
   "parentObjectId":null,
   "persistent":false,

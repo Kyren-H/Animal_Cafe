@@ -1,25 +1,25 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_customer1_walk",
-  "bboxMode":0,
-  "bbox_bottom":85,
-  "bbox_left":3,
-  "bbox_right":56,
-  "bbox_top":21,
+  "bboxMode":1,
+  "bbox_bottom":127,
+  "bbox_left":0,
+  "bbox_right":63,
+  "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"b9e88ad0-6623-48ad-bef5-73778c212674","name":"b9e88ad0-6623-48ad-bef5-73778c212674","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"33a5bf75-fc64-4621-9bbd-ab338fdcaa95","name":"33a5bf75-fc64-4621-9bbd-ab338fdcaa95","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"b9e88ad0-6623-48ad-bef5-73778c212674","name":"b9e88ad0-6623-48ad-bef5-73778c212674","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"609cabe7-aacb-485f-8807-caf67e919530","name":"609cabe7-aacb-485f-8807-caf67e919530","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"86dc9c1d-c031-41f0-aeca-51b62d58352d","name":"86dc9c1d-c031-41f0-aeca-51b62d58352d","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
-  "height":256,
+  "height":128,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"b62fb7c6-4024-4ecb-b515-9b57c6d70424","blendMode":0,"displayName":"default","isLocked":false,"name":"b62fb7c6-4024-4ecb-b515-9b57c6d70424","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
@@ -45,10 +45,10 @@
     ],
     "top":0,
   },
-  "origin":0,
+  "origin":3,
   "parent":{
-    "name":"Sprites",
-    "path":"folders/Sprites.yy",
+    "name":"Unmodified",
+    "path":"folders/Sprites/Unmodified.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
@@ -91,11 +91,11 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"b9e88ad0-6623-48ad-bef5-73778c212674","path":"sprites/spr_customer1_walk/spr_customer1_walk.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"d9687c53-f161-4dcd-94c7-071ae1dbfb01","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"33a5bf75-fc64-4621-9bbd-ab338fdcaa95","path":"sprites/spr_customer1_walk/spr_customer1_walk.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"4e2c94f8-b6ca-4873-be31-cafb11195e8b","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"4e2c94f8-b6ca-4873-be31-cafb11195e8b","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"b9e88ad0-6623-48ad-bef5-73778c212674","path":"sprites/spr_customer1_walk/spr_customer1_walk.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"d9687c53-f161-4dcd-94c7-071ae1dbfb01","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"609cabe7-aacb-485f-8807-caf67e919530","path":"sprites/spr_customer1_walk/spr_customer1_walk.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"60f6b852-6f19-4df2-8b68-ade6a4894993","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
@@ -107,7 +107,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":0,
-    "yorigin":0,
+    "yorigin":64,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

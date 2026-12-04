@@ -6,12 +6,18 @@ if (player_producing) {
 	
 	var item = can_make[selected_food];
 	
-	if (keyboard_check_pressed(ord("Q"))) {
+	if (keyboard_check_pressed(ord("Q")) || keyboard_check_pressed(vk_left)) {
 		selected_food = ((selected_food - 1) + array_length(can_make)) mod array_length(can_make);
 	}
 	
-	if (keyboard_check_pressed(ord("E"))) {
+	if (keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_right)) {
 		selected_food = (selected_food + 1) mod array_length(can_make);
+	}
+	
+	if (keyboard_check_pressed(vk_tab)) {
+		producer.production_movement_lock = false;
+		player_producing = false;
+		AI_claim = noone;
 	}
 	
 	if (keyboard_check_pressed(vk_space)) {

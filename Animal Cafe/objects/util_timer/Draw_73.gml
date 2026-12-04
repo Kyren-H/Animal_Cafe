@@ -1,6 +1,6 @@
 if (started) {
 	var bx = x + 16;
-	var by = y - 32;
+	var by = y - CELLSIZE;
 	
 	// Draw the box.
 	draw_set_color(c_white);

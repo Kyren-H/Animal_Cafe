@@ -1,14 +1,61 @@
+global.Unlocked_Menu = ["Croissant", "Cagel", "Coffee", "Soda"];
+
+function UnlockRecipe(name) {
+	var item = global.Menu[$ name];
+	
+	if (array_get_index(global.Unlocked_Menu, name) != -1) return [false, "Already Unlocked."];
+	if (strategic_layer_manager.money < item[$ "Price"] * 3) return [false, "Insufficient Funds."];
+	
+	strategic_layer_manager.money -= item[$ "Price"] * 3;
+	array_push(global.Unlocked_Menu, name);
+	return [true, "Unlocked!"];
+}
+
 global.Menu = {
-	"Koissant" : {
-		"Price"     : 8,
-		"Reference" : obj_koissant
+	"Croissant" : {
+		"Price"     : 13,
+		"Reference" : obj_croissant
 		},
 		
 	"Cagel"    : {
-		"Price"     : 10,
+		"Price"     : 8,
 		"Reference" : obj_cagel
 		},
 		
+	"Cake"    : {
+		"Price"     : 25,
+		"Reference" : obj_cake
+		},
+		
+	"Juice"    : {
+		"Price"     : 15,
+		"Reference" : obj_juice
+		},
+		
+	"Latte"    : {
+		"Price"     : 20,
+		"Reference" : obj_latte
+		},
+		
+	"Macaron"    : {
+		"Price"     : 20,
+		"Reference" : obj_macaron
+		},
+		
+	"Coffee"    : {
+		"Price"     : 10,
+		"Reference" : obj_coffee
+		},
+		
+	"Pancake"    : {
+		"Price"     : 13,
+		"Reference" : obj_pancake
+		},
+		
+	"Soda"    : {
+		"Price"     : 10,
+		"Reference" : obj_soda
+		}
 }
 
 global.Placeable_Furniture = {
@@ -35,7 +82,25 @@ global.Placeable_Furniture = {
 		"Price"		: 10,
 		"Reference" : obj_counter,
 		"Rotating"	: false,
-		"Offset"	: [0, 8],
+		"Offset"	: [0, 17],
+		"Type"		: "Floor"
+	},
+	
+	"obj_drink_prep_shelf" : {
+		"Name"		: "Drink Prep Shelf",
+		"Price"		: 80,
+		"Reference" : obj_drink_prep_shelf,
+		"Rotating"	: false,
+		"Offset"	: [0, 32],
+		"Type"		: "Floor"
+	},
+	
+	"obj_pastry_shelf" : {
+		"Name"		: "Pastry Shelf",
+		"Price"		: 100,
+		"Reference" : obj_pastry_shelf,
+		"Rotating"	: false,
+		"Offset"	: [0, 32],
 		"Type"		: "Floor"
 	}
 }

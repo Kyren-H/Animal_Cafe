@@ -41,7 +41,7 @@ function aStar(start_x, start_y, goal_x, goal_y) {
 			// Assemble children nodes (next steps). Newcoords and Newheur are only present because the code is too long for a single line.
 			var newcoords = [current.node.Coordinates[0] + directions[i].xx, current.node.Coordinates[1] + directions[i].yy];
 			var newheur = heuristic_helper(newcoords[0], goal_x, newcoords[1], goal_y);
-			var newnode = new AStarNode([newcoords[0], newcoords[1]], current, newheur, current.node.PathCost + 32);
+			var newnode = new AStarNode([newcoords[0], newcoords[1]], current, newheur, current.node.PathCost + CELLSIZE);
 			
 			// If this child node is the goal, cease search and trace the path backwards.
 			if (newnode.node.Coordinates[0] == goal_x and newnode.node.Coordinates[1] == goal_y) {

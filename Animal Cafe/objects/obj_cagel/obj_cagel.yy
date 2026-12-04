@@ -6,8 +6,8 @@
   "name":"obj_cagel",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Food",
+    "path":"folders/Objects/Food.yy",
   },
   "parentObjectId":{
     "name":"type_food",

@@ -10,7 +10,7 @@ hud_pad = 15;
 // ----------------------------
 col_ui = c_white;
 col_box = make_colour_rgb(25, 25, 30);
-col_money = make_colour_rgb(0, 128, 0);
+col_money = make_colour_rgb(228, 228, 0);
 col_controls = make_colour_rgb(200, 200, 200)
 box_alpha = 0.85;
 
@@ -20,7 +20,7 @@ box_alpha = 0.85;
 money_x = hud_pad
 money_y = hud_pad
 money_w = 150;
-money_h = 44;
+money_h = 64;
 
 var money = instance_exists(strategic_layer_manager) ? strategic_layer_manager.money: 0;
 shown_money = money;

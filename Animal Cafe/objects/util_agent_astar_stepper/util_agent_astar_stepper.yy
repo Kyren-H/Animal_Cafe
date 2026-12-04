@@ -8,8 +8,8 @@
   "name":"util_agent_astar_stepper",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Utilities",
+    "path":"folders/Objects/Utilities.yy",
   },
   "parentObjectId":null,
   "persistent":false,

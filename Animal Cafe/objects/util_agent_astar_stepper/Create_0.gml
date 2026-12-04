@@ -1,6 +1,11 @@
 StartPath = function (pointer, objective, trim) {
 	var steps = [];
 	
+	if (!instance_exists(objective)) {
+		show_debug_message("ASTAR MISSING OBJECTIVE: " + string(objective) + " | exists=" + string(instance_exists(objective)) + " | pointer=" + string(pointer));
+	exit;
+}
+	
 	var start_x = convertToGrid(pointer.bbox_left);
 	var start_y = convertToGrid(pointer.bbox_bottom - 1);
 	

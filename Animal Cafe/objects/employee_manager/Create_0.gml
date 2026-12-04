@@ -21,14 +21,29 @@ AddTask = function(type, item, customer = noone, callback = noone) {
 		customer: customer,
 		callback: callback
 	}
-	show_debug_message("ADDING TASK");
 	array_push(open_tasks, task);
 }
 
-CancelTask = function(customer) {
+CancelTaskByCustomer = function(customer) {
+	show_debug_message("CUSTOMER CANCELLED TASK");
 	for (var i = 0; i < array_length(open_tasks); i++) {
 		if (open_tasks[i].customer == customer) {
 			array_delete(open_tasks, i, 1);
+			break;
+		}
+	}
+}
+
+CancelTaskByType = function(type, item) {
+	show_debug_message("PLAYER PROGRESSED TASK");
+	for (var i = 0; i < array_length(open_tasks); i++) {
+		var task = open_tasks[i];
+		if (task.type == type && task.item == item) {
+			array_delete(open_tasks, i, 1);
+			var cb = task.callback;
+			if (is_callable(cb)) {
+				method_call(cb, []);
+			}
 			break;
 		}
 	}
@@ -69,10 +84,13 @@ OnDayStart = function() {
 
 // Tasks all employees with leaving. Clears any tasks and holds they have first.
 OnNightStart = function() {
+	show_debug_message("CLEARING TASKS");
 	for (var i = 0; i < array_length(employees); i++) {
 		employees[i].Clear();
 		employees[i].MoveTo(obj_entrance, employees[i].Leave);
 	}
 	open_tasks = [];
 	employees = [];
+	
+	show_debug_message(string(open_tasks));
 }

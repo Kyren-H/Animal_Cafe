@@ -34,3 +34,14 @@ InitializePathing = function(pointer, target, trim) {
 		}
 	}
 }
+
+Cancel = function() {
+	path = [];
+	finalstep = noone;
+	parent = noone;
+	callback = noone;
+	permanent = false;
+	pause = false;
+	tx = noone;
+	ty = noone;
+}

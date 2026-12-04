@@ -30,8 +30,8 @@
   "nineSlice":null,
   "origin":3,
   "parent":{
-    "name":"Sprites",
-    "path":"folders/Sprites.yy",
+    "name":"LegacyAssets",
+    "path":"folders/Sprites/LegacyAssets.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

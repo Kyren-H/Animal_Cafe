@@ -1,4 +1,8 @@
 if (pause) exit;
+if (!instance_exists(parent)) {
+	instance_destroy();
+	exit;
+}
 
 if (tx == noone && ty == noone && array_length(path) > 0) {
 	tx = path[0][0];

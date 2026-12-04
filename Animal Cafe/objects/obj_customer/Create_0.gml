@@ -23,7 +23,7 @@ Interaction = function(pointer, object = noone) {
 	
 	if (gots == false && object != noone) {
 		if (pointer.object_index == obj_player) {
-			employee_manager.CancelTask(id);
+			employee_manager.CancelTaskByCustomer(id);
 		}
 		
 		if (object.object_index == global.Menu[$ order][$ "Reference"]) {

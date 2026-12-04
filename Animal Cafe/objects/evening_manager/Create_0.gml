@@ -1,11 +1,17 @@
 is_night = false;
 night_menu_open = false;
+screen = "main";
+submenu_selected = 0;
+recipes = struct_get_names(global.Menu);
+employee_types = ["Chef", "Server"];
+
 placing_furniture = false;
 
 furniture_options = struct_get_names(global.Placeable_Furniture);
 selected_furniture = 0;
 placement_delay_frame = false;
 
+menu_text_override = "";
 upgrade_button_text_override = "";
 
 selected_button = 0;
@@ -27,9 +33,17 @@ GUI_buttons = [
 		}
 	},
 	{
-		label: "Hire Employees",
+		label: "Manage Employees",
 		action: function() {
-			employee_manager.RegisterEmployee("Server");
+			screen = "employees";
+			submenu_selected = 0;
+		}
+	},
+	{
+		label: "Unlock Recipes",
+		action: function() {
+			screen = "recipes";
+			submenu_selected = 0;
 		}
 	},
 	{
@@ -54,8 +68,26 @@ GUI_buttons = [
 	}
 ]
 
+CountEmployees = function(type) {
+	var hired = employee_manager.data_employees;
+	var number = 0;
+	
+	for (var i = 0; i < array_length(hired); i++) {
+		if (hired[i].type == type) {
+			number++;
+		}
+	}
+	
+	return number;
+}
+
+BalanceProjection = function() {
+	return strategic_layer_manager.money - strategic_layer_manager.NightlyCost();
+}
+
 targetx = 0;
 targety = 0;
 ghost_direction = 0;
 ghost_x = 0;
 ghost_y = 0;
+

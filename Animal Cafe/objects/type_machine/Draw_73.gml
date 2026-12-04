@@ -1,12 +1,15 @@
 if (player_producing) {
-	var count = array_length(can_make);
+	var produceable = array_filter(can_make, function (val) {
+		return array_get_index(global.Unlocked_Menu, val) != -1;
+	});
+	var count = array_length(produceable);
 	
-	var slot_size = 32;
+	var slot_size = CELLSIZE;
 	var slot_gap = 4;
 	var pad = 4
 	
 	var barw = (count * slot_size) + (count - 1) * slot_gap + (pad * 2);
-	var barh = slot_size + (pad * 2) + 20;
+	var barh = slot_size + (pad * 2);
 	var barx = x - (barw/2);
 	var bary = y - 48;
 	
@@ -16,7 +19,7 @@ if (player_producing) {
 	
 	draw_set_alpha(1);
 	for (var i = 0; i < count; i++) {
-		var entry = global.Menu[$ can_make[i]];
+		var entry = global.Menu[$ produceable[i]];
 		var selected = (i == selected_food);
 		
 		var slotx1 = barx + pad + (i * (slot_size + slot_gap));
@@ -36,8 +39,5 @@ if (player_producing) {
 		var offsetx = (sprite_get_xoffset(sprite) - (sprite_get_width(sprite) * 0.5)) * scale;
 		var offsety = (sprite_get_yoffset(sprite) - (sprite_get_height(sprite) * 0.5)) * scale;
 		draw_sprite_ext(sprite, 0, sprx + offsetx, spry + offsety, scale, scale, 0, c_white, 1);
-		
-		draw_set_color(c_white);
-		draw_text(slotx1 + 4, sloty2 + 4, "$" + string(entry[$ "Price"]));
 	}
 }

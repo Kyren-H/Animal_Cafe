@@ -13,6 +13,9 @@ Press tab to open the general nighttime menu; here, you can manage your restaura
 Press tab in any sub menu to return to the original menu.
 
 Cheat Codes:
+Press ctrl + w to win!
+Press ctrl + l to lose.
+Press keypad 9 to presumably reset your warnings.
 Press keypad + to gain 100 coins.
 Press keypad - to lose 100 coins.
 Press keypad * to take 1000 coins off your loan.

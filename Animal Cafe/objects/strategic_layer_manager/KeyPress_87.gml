@@ -1,1 +1,3 @@
-GameWin()
+if (keyboard_check(vk_control)) {
+	GameWin();
+}

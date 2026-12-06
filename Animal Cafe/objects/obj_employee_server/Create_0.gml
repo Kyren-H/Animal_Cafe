@@ -1,4 +1,5 @@
 state = AISTATES.IDLE;
+type = "Server";
 
 navigator = noone;
 holding = noone;
@@ -12,22 +13,24 @@ tasks = [];
 primarytask = noone;
 
 Task = function(task) {
-	show_debug_message("SERVER TASK customer = " + string(task.customer) + " exists=" + string(instance_exists(task.customer)));
-	show_debug_message("TASK RECIEVED");
-	array_push(tasks, task);
+	if (primarytask != noone || state != AISTATES.IDLE) return false;
 	
-	if (primarytask == noone) {
-		primarytask = task;
+	var food = global.Menu[$ task.item][$ "Reference"];
+	if (!Server_Seek(food)) {
+		return false;
 	}
 	
+	array_push(tasks, task);
+	primarytask = task;
 	primarytask.customer.AI_claim = id;
 	primarytask.customer.PlayerInterventionCallback = Clear;
-	
 	state = AISTATES.BUSY;
+	BeginDelivery();
+	
+	return true;
 }
 
 TaskFinish = function(task) {
-	show_debug_message("TASK FINISHED");
 	navigator.Cancel();
 	if (is_method(primarytask.callback)) primarytask.callback();
 	
@@ -35,47 +38,63 @@ TaskFinish = function(task) {
 }
 
 // Seek necessary material for a task.
-Server_Seek = function () {
+Server_Seek = function (food) {
 	var seeker = id;
-	var sought = global.Menu[$ primarytask.item][$ "Reference"];
+	var sought = food;
 	with (sought) {
 		if (AI_claim == noone && (tether == noone || instance_exists(tether) && tether.object_index == obj_counter)) {
 			AI_claim = seeker;
 			PlayerInterventionCallback = seeker.Pause;
 			seeker.AIclaims = id;
-			seeker.BeginDelivery();
-			break;
+			return true;
 		}
 	}
+	return false;
 }
 
 BeginDelivery = function() {
 	MoveTo(AIclaims, InteractFood);
 }
 
-MoveTo = function(target, callback) {
+MoveTo = function(target, callback, trim = 1) {
 	if (!instance_exists(navigator)) {
 		navigator = instance_create_layer(0, 0, "Instances", util_navigator);
 		navigator.permanent = true;
 	}
-	navigator.Traverse(id, target, callback, true);
+	navigator.Traverse(id, target, callback, trim);
 }
 
 InteractFood = function() {
-	if (instance_exists(AIclaims)) {
-		AIclaims.Interaction(id);
+	if (primarytask == noone) return;
+	attempts = 2;
+	var food = AIclaims;
+	
+	if (!instance_exists(food) || food.AI_claim != id || !instance_exists(primarytask.customer)) {
+		Pause(id);
+		return;
 	}
-	show_debug_message("HOLDING (POST INTERACTION WITH FOOD) ->" + string(holding));
-	MoveTo(primarytask.customer, InteractCustomer);
+	
+	food.Interaction(id);
+	
+	if (instance_exists(holding)) {
+		MoveTo(primarytask.customer, InteractCustomer);
+	} else { 
+		Pause(id);
+	}
 }
 
 InteractCustomer = function() {
-	show_debug_message("HOLDING (PRE INTERACTION WITH CUSTOMER) ->" + string(holding));
-	primarytask.customer.Interaction(id, holding);
+	if (primarytask == noone) return;
+	if (instance_exists(holding)) {
+		primarytask.customer.Interaction(id, holding);
+	} else {
+		Pause(id);
+		return;
+	}
 	if (holding != noone && holding.tether != id) {
 		holding = noone;
 	}
-
+	
 	TaskFinish(primarytask);
 }
 
@@ -130,6 +149,8 @@ Pause = function(pointer) {
 }
 
 Clear = function() {
+	if (instance_exists(navigator)) navigator.Cancel();
+
 	if (instance_exists(AIclaims) && AIclaims.AI_claim == id) {
 		AIclaims.AI_claim = noone;
 		AIclaims.PlayerInterventionCallback = noone;
@@ -141,18 +162,22 @@ Clear = function() {
 		primarytask.customer.PlayerInterventionCallback = noone;
 	}
 
+	if (instance_exists(sought_counter) && sought_counter.AI_claim == id) sought_counter.AI_claim = noone;
+	sought_counter = noone;
+
+	alarm[0] = -1;
+	primarytask = noone;
+	tasks = [];
+
 	if (instance_exists(holding) && holding.tether == id) {
 		returning_hold = true;
 		TryReturnToCounter(holding);
 	} else {
-		primarytask = noone;
-		tasks = [];
+		holding = noone;
+		returning_hold = false;
 	}
-	alarm[0] = -1;
-	
-	if (!returning_hold) {
-		state = AISTATES.IDLE;
-	}
+
+	if (!returning_hold) state = AISTATES.IDLE;
 }
 
 Leave = function() {
@@ -160,7 +185,17 @@ Leave = function() {
 }
 
 InvalidPathHandler = function() {
-	Pause(id);
+	if (returning_hold) {
+		returning_hold = false;
+		if (instance_exists(sought_counter) && sought_counter.AI_claim == id) sought_counter.AI_claim = noone;
+		sought_counter = noone;
+		state = AISTATES.IDLE;
+		Drop();
+	} else if (instance_exists(AIclaims)) {
+		MoveTo(AIclaims, InteractFood, 2);
+	} else {
+		Pause(id);
+	}
 }
 
 SetFacing = function(_x, _y) {

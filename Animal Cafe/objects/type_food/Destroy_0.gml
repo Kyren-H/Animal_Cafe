@@ -3,5 +3,6 @@ if (tether != noone) {
 }
 
 if (AI_claim != noone) {
-
+	AI_claim = noone;
+	PlayerInterventionCallback = noone;
 }

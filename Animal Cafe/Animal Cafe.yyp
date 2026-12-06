@@ -82,6 +82,7 @@
     {"id":{"name":"saving_io_manager","path":"objects/saving_io_manager/saving_io_manager.yy",},},
     {"id":{"name":"strategic_layer_manager","path":"objects/strategic_layer_manager/strategic_layer_manager.yy",},},
     {"id":{"name":"type_decor","path":"objects/type_decor/type_decor.yy",},},
+    {"id":{"name":"type_employee","path":"objects/type_employee/type_employee.yy",},},
     {"id":{"name":"type_food","path":"objects/type_food/type_food.yy",},},
     {"id":{"name":"type_furniture","path":"objects/type_furniture/type_furniture.yy",},},
     {"id":{"name":"type_machine","path":"objects/type_machine/type_machine.yy",},},

@@ -13,12 +13,11 @@ CustomerOrder = function(pointer) {
 	var order = global.Unlocked_Menu[irandom(array_length(global.Unlocked_Menu) - 1)];
 	pointer.order = order;
 	var context = {order: order, customer: pointer};
-	show_debug_message(string(context));
-	employee_manager.AddTask("Chef", order, noone, method(context, function() {
-		show_debug_message(order + " " + string(customer));
-		show_debug_message("--- COOKING PROGRESSING TO DELIVERY");
-		employee_manager.AddTask("Server", order, customer, noone);
+	employee_manager.AddTask("Chef", order, pointer, method(context, function() {
+		// employee_manager.AddTask("Server", order, customer, noone);
+		return;
 	}));
+	employee_manager.AddTask("Server", order, pointer, noone);
 }
 
 CustomerExit = function(pointer) {

@@ -25,17 +25,22 @@ AddTask = function(type, item, customer = noone, callback = noone) {
 }
 
 CancelTaskByCustomer = function(customer) {
-	show_debug_message("CUSTOMER CANCELLED TASK");
 	for (var i = 0; i < array_length(open_tasks); i++) {
 		if (open_tasks[i].customer == customer) {
 			array_delete(open_tasks, i, 1);
 			break;
 		}
 	}
+	with (type_employee) {
+		if (primarytask != noone) {
+			if (primarytask.customer == customer) {
+				Clear();
+			}
+		}
+	}
 }
 
 CancelTaskByType = function(type, item) {
-	show_debug_message("PLAYER PROGRESSED TASK");
 	for (var i = 0; i < array_length(open_tasks); i++) {
 		var task = open_tasks[i];
 		if (task.type == type && task.item == item) {
@@ -50,11 +55,40 @@ CancelTaskByType = function(type, item) {
 }
 
 AssignTask = function(pointer, task) {
-	show_debug_message("ASSIGNING TASK");
 	var index = array_get_index(open_tasks, task);
-	
-	pointer.Task(task);
+	if (index = -1) return false;
 	array_delete(open_tasks, index, 1);
+	
+	var assignment = pointer.Task(task);
+	if (assignment) {
+		return true;
+	} else {
+		array_insert(open_tasks, index, task);
+		return false;
+	}
+}
+
+Demand = function(item) {
+	var demand = 0;
+	for (var i = 0; i < array_length(open_tasks); i++) {
+		if (open_tasks[i].type == "Server" && open_tasks[i].item == item) {
+			demand++;
+		}
+	}
+	if (demand == 0) return false;
+	
+	var supply = 0;
+	with (global.Menu[$ item][$ "Reference"]) {
+		if (AI_claim == noone && (tether == noone || (instance_exists(tether) && tether.object_index == obj_counter))) supply++;
+	}
+	
+	var inprogress = 0;
+	for (var i = 0; i < array_length(employees); i++) {
+		var employee = employees[i];
+		if (instance_exists(employee) && employee.type == "Chef" && employee.primarytask != noone && employee.primarytask.item == item) inprogress++;
+	}
+	
+	return demand > supply + inprogress;
 }
 
 // For hiring employees. Only callable during the night phase.

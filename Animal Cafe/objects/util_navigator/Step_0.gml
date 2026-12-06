@@ -4,6 +4,16 @@ if (!instance_exists(parent)) {
 	exit;
 }
 
+if (arrived) {
+	arrived = false;
+	if (is_method(callback)) callback(parent);
+	callback = noone;
+	if (!permanent) instance_destroy();
+	exit;
+}
+
+if (tx == noone && array_length(path) == 0) exit;
+
 if (tx == noone && ty == noone && array_length(path) > 0) {
 	tx = path[0][0];
 	ty = path[0][1];

@@ -7,7 +7,7 @@ StartPath = function (pointer, objective, trim) {
 	var goal_x = convertToGrid(objective.bbox_left);
 	var goal_y = convertToGrid(objective.bbox_bottom - 1);
 	
-	var path = aStar(start_x, start_y, goal_x, goal_y);
+	var path = aStar(start_x, start_y, goal_x, goal_y, trim > 1);
 	
 	if (path == undefined) {
 	    return []; 
@@ -17,7 +17,7 @@ StartPath = function (pointer, objective, trim) {
 		var stepcoords = string_split(path[i], "_");
 		array_push(steps, stepcoords);
 	}
-	if (trim == false) {
+	if (trim <= 0) {
 		return steps;
 	} else {
 		var laststep = array_pop(steps);

@@ -5,6 +5,7 @@ parent = noone;
 callback = noone;
 permanent = false;
 pause = false;
+arrived = false;
 cachey = 0;
 tx = noone;
 ty = noone;
@@ -19,30 +20,36 @@ Traverse = function(pointer, target, callbk, trim = false) {
 }
 
 InitializePathing = function(pointer, target, trim) {
-	path = agent_astar.StartPath(pointer, target, trim);
+	pathh = agent_astar.StartPath(pointer, target, trim);
 	
-	if (array_length(path) == 0) {
+	if (array_length(pathh) == 0) {
+		callback = noone;
+		if (!permanent) instance_destroy();
 		parent.InvalidPathHandler();
-		instance_destroy();
+		return;
 	}
 	
-	if (trim) {
-		finalstep = path[1];
-		path = path[0];
+	if (trim > 0) {
+		finalstep = pathh[1];
+		path = pathh[0];
 		
-		if (array_length(path) == 0) {
-			if (is_method(callback)) callback(parent);
+		if (array_length(pathh) == 0) {
+			arrived = true;
 		}
+	} else {
+		path = pathh;
 	}
 }
 
 Cancel = function() {
+	if (instance_exists(parent)) {
+		parent.SetIdle();
+	}
 	path = [];
 	finalstep = noone;
-	parent = noone;
 	callback = noone;
-	permanent = false;
 	pause = false;
 	tx = noone;
 	ty = noone;
+	arrived = false;
 }

@@ -6,7 +6,7 @@
 /// @param start_y Starting Y position.
 /// @param goal_x Goal X position.
 /// @param goal_y Goal Y position.
-function aStar(start_x, start_y, goal_x, goal_y) {
+function aStar(start_x, start_y, goal_x, goal_y, force = false) {
 	var directions = [
 		{xx : CELLSIZE, yy : 0},
 		{xx : 0, yy : CELLSIZE},
@@ -26,6 +26,7 @@ function aStar(start_x, start_y, goal_x, goal_y) {
 	var strkey = string(starting_node.node.Coordinates[0]) + "_" + string(starting_node.node.Coordinates[1]);
 	lookup[$ strkey] = starting_node;
 	
+	var best_node = starting_node;
 	// A* will continue searching until it runs out of options or finds the goal.
 	while (ds_priority_size(open) > 0) {
 		//show_debug_message("--- While!");
@@ -35,6 +36,9 @@ function aStar(start_x, start_y, goal_x, goal_y) {
 		strkey = string(current.node.Coordinates[0]) + "_" + string(current.node.Coordinates[1]);
 		variable_struct_remove(lookup, strkey);
 		closed[$ strkey] = current;
+		if (current.node.Heuristic < best_node.node.Heuristic) {
+			best_node = current;
+		}
 		
 		// This particular algorithm only searches the cells above, below, to the right, and to the left.
 		for (var i = 0; i <= 3; i++) {
@@ -73,8 +77,10 @@ function aStar(start_x, start_y, goal_x, goal_y) {
 		}
 	}
 	// If we reach this point, the objective was unreachable.
-	//show_debug_message("--- FUCK!");
 	ds_priority_destroy(open);
+	if (force && best_node != starting_node) {
+		return Trace(best_node);
+	}
 	return undefined;
 }
 

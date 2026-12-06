@@ -15,7 +15,7 @@ TransitionToNight = function() {
 TransitionToDay = function() {
 	day++;
 	
-	money -= NightlyCost();
+	money -= NightlyCost("Wage");
 	
 	if (money < loan_payment) {
 		warnings++;
@@ -35,6 +35,14 @@ TransitionToDay = function() {
 		exit;
 	}
 	
+	with (type_machine) {
+		var startx = convertToGrid(obj_entrance.bbox_left);
+		var starty = convertToGrid(obj_entrance.bbox_top + 1);
+		var goalx = convertToGrid(bbox_left);
+		var goaly = convertToGrid(bbox_bottom - 1);
+		unreachable = (aStar(startx, starty, goalx, goaly) == undefined);
+	}
+	
 	day_manager.InitializeTables();
 	employee_manager.OnDayStart();
 	alarm[0] = alarmtime * game_get_speed(gamespeed_fps);
@@ -46,13 +54,14 @@ StartDay = function() {
 	alarm[0] = alarmtime * game_get_speed(gamespeed_fps);
 }
 
-NightlyCost = function() {
+NightlyCost = function(type = noone) {
 	var cost = 0;
 	var employees = employee_manager.data_employees;
 	for (var i = 0; i < array_length(employees); i++) {
 		cost += global.EmployeeData[$ employees[i].type][$ "Wage"];
 	}
-
+	if (type = "Wage") return cost;
+	
 	cost += loan_payment;
 	return cost;
 }

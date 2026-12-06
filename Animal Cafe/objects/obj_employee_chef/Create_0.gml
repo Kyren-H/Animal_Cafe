@@ -1,4 +1,5 @@
 state = AISTATES.IDLE;
+type = "Chef";
 
 navigator = noone;
 holding = noone;
@@ -14,41 +15,55 @@ tasks = [];
 primarytask = noone;
 
 Task = function(task) {
-	show_debug_message("TASK RECIEVED");
-	array_push(tasks, task);
+	if (primarytask != noone || state != AISTATES.IDLE) return false;
+	if (!employee_manager.Demand(task.item)) return false;
 	
-	if (primarytask == noone) {
-		primarytask = task;
+	var food = task.item;
+	if (!Chef_Seek(food)) {
+		return false;
 	}
 	
+	array_push(tasks, task);
+	
+	primarytask = task;
 	state = AISTATES.BUSY;
+	BeginCooking();
+	
+	return true;
 }
 
 TaskFinish = function(task) {
 	if (primarytask == noone) exit;
-	show_debug_message("TASK FINISHED");
 	if (is_method(primarytask.callback)) primarytask.callback();
 	
 	Clear();
 }
 
 // Seek necessary material for a task.
-Chef_Seek = function () {
+Chef_Seek = function (food) {
+	var best = noone;
+	var best_distance = infinity;
+	
 	var seeker = id;
-	var sought = primarytask.item;
+	var sought = food;
 	with (type_machine) {
-		if (AI_claim == noone && !player_producing && timer == noone && (array_get_index(can_make, sought) != -1)) {
-			show_debug_message("--- CHEF HAS FOUND STATION");
-			AI_claim = seeker;
-			seeker.AIclaims = id;
-			seeker.BeginCooking();
-			break;
+		if (AI_claim == noone && !player_producing && timer == noone && (array_get_index(can_make, sought) != -1) && !unreachable) {
+			var distance = abs(x - seeker.x) + abs(y - seeker.y);
+			if (distance < best_distance) {
+				best_distance = distance;
+				best = id;
+			}
 		}
 	}
+	
+	if (best == noone) return false;
+	
+	best.AI_claim = id;
+	AIclaims = best;
+	return true;
 }
 
 BeginCooking = function() {
-	show_debug_message("--- CHEF COOKING");
 	MoveTo(AIclaims, InteractMachine);
 }
 
@@ -58,7 +73,7 @@ MoveTo = function(target, callback) {
 		navigator.permanent = true;
 	}
 	navigator.pause = false;
-	navigator.Traverse(id, target, callback, true);
+	navigator.Traverse(id, target, callback, 1);
 }
 
 InteractMachine = function() {
@@ -69,7 +84,6 @@ InteractMachine = function() {
 }
 
 TryReturnToCounter = function(food) {
-	show_debug_message("--- CHEF TRYING TO COUNTER");
 	if (food == noone) exit;
 	
 	var seeker = id;
@@ -108,7 +122,6 @@ InteractCounter = function() {
 }
 
 OnReady = function(food) {
-	show_debug_message("--- CHEF READY");
 	if (primarytask == noone) exit;
 	if (instance_exists(food) && food.tether == id) {
 		holding = food;
@@ -127,7 +140,6 @@ Drop = function() {
 
 Pause = function(pointer) {	
 	show_debug_message(object_get_name(pointer.object_index));
-	show_debug_message("--- CHEF PAUSED");
 	if (primarytask != noone && instance_exists(primarytask.customer)) {
 		employee_manager.AddTask(primarytask.type, primarytask.item, primarytask.customer, primarytask.callback);
 	}
@@ -136,7 +148,6 @@ Pause = function(pointer) {
 }
 
 Clear = function() {
-	show_debug_message("--- CHEF CLEARING");
 	if (instance_exists(AIclaims) && AIclaims.AI_claim == id) {
 		AIclaims.AI_claim = noone;
 		AIclaims.PlayerInterventionCallback = noone;
@@ -163,6 +174,15 @@ Clear = function() {
 }
 
 InvalidPathHandler = function() {
+	if (returning_hold) {
+		returning_hold = false;
+		if (instance_exists(sought_counter) && sought_counter.AI_claim == id) sought_counter.AI_claim = noone;
+		sought_counter = noone;
+		state = AISTATES.IDLE;
+		Drop();
+	}
+	if (primarytask == noone) return;
+	if (instance_exists(AIclaims)) AIclaims.unreachable = true;
 	Pause(id);
 }
 

@@ -18,15 +18,14 @@ MoveTo = function(target, callback) {
 	navigator.Traverse(id, target, callback);
 }
 
-Interaction = function(pointer, object = noone) {
-	if (pointer.object_index == obj_player && AI_claim != noone) {
-		if (is_method(PlayerInterventionCallback)) PlayerInterventionCallback();
-		AI_claim = noone;
-		PlayerInterventionCallback = noone;
-	}
-	
+Interaction = function(pointer, object = noone) {	
 	if (gots == false && object != noone) {
 		if (pointer.object_index == obj_player) {
+			if (AI_claim != noone) {
+				if (is_method(PlayerInterventionCallback)) PlayerInterventionCallback();
+				AI_claim = noone;
+				PlayerInterventionCallback = noone;
+			}
 			employee_manager.CancelTaskByCustomer(id);
 		}
 		

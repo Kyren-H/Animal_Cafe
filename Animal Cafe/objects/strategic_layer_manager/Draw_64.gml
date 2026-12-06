@@ -4,7 +4,7 @@ if (warning_popup) {
 	var remaining = max_warnings - warnings;
 
 	var line1 = "PAYMENT MISSED";
-	var line2 = "Warning " + string(warnings) + " of " + 2;
+	var line2 = "Warning " + string(warnings) + " of " + string(2);
 	var line3 = (remaining > 0)
 		? string(remaining) + ((remaining == 1) ? " chance" : " chances") + " remaining"
 		: "Miss another payment and your restaurant will be repossed!";

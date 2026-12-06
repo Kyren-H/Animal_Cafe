@@ -7,6 +7,8 @@ player_producing = false;
 producer = noone;
 foodd = noone;
 
+unreachable = false;
+
 // Each machine should populate this list.
 can_make = [];
 selected_food = 0;
@@ -14,12 +16,12 @@ request_delay_frame = false;
 
 Interaction = function (pointer, request = noone) {	
 	producer = pointer;
-	if (producer.object_index == obj_player) {
+	if (producer.object_index == obj_player && AI_claim == noone) {
 		AI_claim = producer;
 		player_producing = true;
 		request_delay_frame = true;
 		producer.production_movement_lock = true;
-	} else {
+	} else if (producer.object_index != obj_player) {
 		Produce(producer, request);
 	}
 }

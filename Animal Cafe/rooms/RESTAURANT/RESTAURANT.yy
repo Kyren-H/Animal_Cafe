@@ -62,7 +62,7 @@
   },
   "sequenceId":null,
   "views":[
-    {"hborder":32,"hport":800,"hspeed":-1,"hview":400,"inherit":false,"objectId":null,"vborder":32,"visible":true,"vspeed":-1,"wport":1000,"wview":500,"xport":0,"xview":475,"yport":0,"yview":300,},
+    {"hborder":32,"hport":1200,"hspeed":-1,"hview":400,"inherit":false,"objectId":null,"vborder":32,"visible":true,"vspeed":-1,"wport":1500,"wview":500,"xport":0,"xview":475,"yport":0,"yview":300,},
     {"hborder":32,"hport":768,"hspeed":-1,"hview":450,"inherit":false,"objectId":null,"vborder":32,"visible":false,"vspeed":-1,"wport":1366,"wview":590,"xport":0,"xview":425,"yport":0,"yview":232,},
     {"hborder":32,"hport":768,"hspeed":-1,"hview":600,"inherit":false,"objectId":null,"vborder":32,"visible":false,"vspeed":-1,"wport":1366,"wview":875,"xport":0,"xview":425,"yport":0,"yview":100,},
     {"hborder":32,"hport":768,"hspeed":-1,"hview":768,"inherit":false,"objectId":null,"vborder":32,"visible":false,"vspeed":-1,"wport":1366,"wview":1366,"xport":0,"xview":0,"yport":0,"yview":0,},

@@ -41,7 +41,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"Animal Cafe",
   "resources":[
@@ -53,6 +53,7 @@
     {"id":{"name":"floor_manager","path":"objects/floor_manager/floor_manager.yy",},},
     {"id":{"name":"menu_manager","path":"objects/menu_manager/menu_manager.yy",},},
     {"id":{"name":"money_end","path":"objects/money_end/money_end.yy",},},
+    {"id":{"name":"music_player","path":"objects/music_player/music_player.yy",},},
     {"id":{"name":"obj_cagel","path":"objects/obj_cagel/obj_cagel.yy",},},
     {"id":{"name":"obj_cake","path":"objects/obj_cake/obj_cake.yy",},},
     {"id":{"name":"obj_chair","path":"objects/obj_chair/obj_chair.yy",},},
@@ -96,6 +97,7 @@
     {"id":{"name":"MenuSource","path":"scripts/MenuSource/MenuSource.yy",},},
     {"id":{"name":"SavingIO","path":"scripts/SavingIO/SavingIO.yy",},},
     {"id":{"name":"Utility","path":"scripts/Utility/Utility.yy",},},
+    {"id":{"name":"BG","path":"sounds/BG/BG.yy",},},
     {"id":{"name":"asset_shelvesbase","path":"sprites/asset_shelvesbase/asset_shelvesbase.yy",},},
     {"id":{"name":"cafeTileset","path":"sprites/cafeTileset/cafeTileset.yy",},},
     {"id":{"name":"CafeWallTileset_Real","path":"sprites/CafeWallTileset_Real/CafeWallTileset_Real.yy",},},

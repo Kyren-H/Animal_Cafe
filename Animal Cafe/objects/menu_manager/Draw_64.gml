@@ -112,7 +112,7 @@ var py = (guih - ph) / 2;
     // DAYTIME INSTRUCTIONS
     draw_text_ext(
         left_column_x, column_y,
-        "Arrow keys move.\n\nSPACE interacts with production\nmachines and customers.\n\nAt a machine, Q/E or LEFT/RIGHT\ncycles options.\nSPACE confirms; TAB backs out.\n\nGive customers the food they ordered.",
+        "Arrow keys move, hold shift to stand still and change interact direction.\n\nSPACE interacts with production\nmachines and customers.\n\nAt a machine, Q/E or LEFT/RIGHT\ncycles options.\nSPACE confirms; TAB backs out.\n\nGive customers the food they ordered.",
         20, column_width
     );
 

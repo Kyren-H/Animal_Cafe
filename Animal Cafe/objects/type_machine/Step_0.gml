@@ -4,7 +4,10 @@ if (player_producing) {
 		exit;
 	}
 	
-	var item = can_make[selected_food];
+	var produceable = array_filter(can_make, function (val) {
+        return array_get_index(global.Unlocked_Menu, val) != -1;
+    });
+    var item = produceable[selected_food];
 	
 	if (keyboard_check_pressed(ord("Q")) || keyboard_check_pressed(vk_left)) {
 		selected_food = ((selected_food - 1) + array_length(can_make)) mod array_length(can_make);

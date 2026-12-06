@@ -1,0 +1,1 @@
+music = audio_play_sound(BG, 10, true);

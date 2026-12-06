@@ -36,17 +36,23 @@ money_y = panel_y1 + 150;		// Money Position
 // ----------------------------
 options = [has_end ? "Options" : "Next Day", "End Day", "Exit Game"];
 
+// Only show buttons during gameplay
 btn_w = 160;
 btn_h = 50;
 btn_gap = 20;
-btn_count = array_length(options);
+
+btn_count = (room == ENDROOM_WIN || room == ENDROOM_LOSS)
+    ? 0 : array_length(options);
+
 btn_total_width = btn_count * btn_w + (btn_count - 1) * btn_gap;
+
 btn_y = panel_y2 - btn_h - 40;
 btn_x = center_x - btn_total_width / 2;
+
 selected = 0;
 hover = -1;
 
 btn_left = function(i) {
-	return btn_x + i * (btn_w + btn_gap);
+    return btn_x + i * (btn_w + btn_gap);
 };
 

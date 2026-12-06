@@ -20,7 +20,7 @@ TransitionToDay = function() {
 	if (money < loan_payment) {
 		warnings++;
 		warning_popup = true;
-		alarm[1] = 240;
+		alarm[1] = 180;
 	}
 	
 	loan_principle -= loan_payment;

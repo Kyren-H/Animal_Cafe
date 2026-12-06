@@ -1,5 +1,5 @@
 furniture = new CoordinateKeyDictionary();
-// NOTE TO SELF PLACEABLE WALLS SHOULD COUNT AS FURNITURE
+decor = new CoordinateKeyDictionary();
 
 // data structure -- id of the table object as a (stringified) key, array of chairs as value.
 tables = {};
@@ -12,6 +12,10 @@ AddFurniture = function(_x, _y, pointer) {
 	if (pointer.object_index == obj_chair or pointer.object_index == obj_table) {
 		AssignTable(_x, _y, pointer);
 	}
+}
+
+AddDecor = function(_x, _y, pointer) {
+	decor.set(_x, _y, pointer);
 }
 
 

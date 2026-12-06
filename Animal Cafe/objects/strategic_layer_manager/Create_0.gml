@@ -1,5 +1,5 @@
 loan_principle = 3000;
-loan_payment = 75;
+loan_payment = 60;
 max_warnings = 2;
 warnings = 0;
 warning_popup = false;
@@ -20,10 +20,15 @@ TransitionToDay = function() {
 	if (money < loan_payment) {
 		warnings++;
 		warning_popup = true;
-		alarm[1] = 120;
+		alarm[1] = 240;
 	}
 	
-	loan_principle -= loan_principle;
+	loan_principle -= loan_payment;
+	
+	if (loan_principle < 0) {
+		GameWin();
+		exit;
+	}
 	
 	if (warnings > max_warnings) {
 		GameOver();
@@ -53,5 +58,9 @@ NightlyCost = function() {
 }
 
 GameOver = function() {
-	room_goto(ENDROOM);
+	room_goto(ENDROOM_LOSS);
+}
+
+GameWin = function() {
+	room_goto(ENDROOM_WIN);
 }

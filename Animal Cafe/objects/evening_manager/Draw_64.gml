@@ -127,7 +127,7 @@ if (night_menu_open && !placing_furniture && screen == "employees") {
 		draw_rectangle(menux + pad, employeey, menux + panelw - pad, employeey + rowh - 6, false);
 
 		draw_set_color(c_black);
-		draw_text(menux + pad + 12, employeey + 4, type + "Current: " + string(CountEmployees(type)));
+		draw_text(menux + pad + 12, employeey + 4, type + "s: " + string(CountEmployees(type)));
 		draw_text(menux + pad + 12, employeey + 24, "Wage/day");
 		DrawCoins(menux + pad + 90, employeey + 24, global.EmployeeData[$ type][$ "Wage"], 1/16);
 		draw_text(menux + panelw - pad - 190, employeey + 16, "[<] Fire 1   [>] Hire 1");

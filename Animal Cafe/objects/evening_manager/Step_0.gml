@@ -84,7 +84,8 @@ if (placing_furniture) {
 	targetx = playerpointx;
 	targety = playerpointy;
 	
-	if (global.Placeable_Furniture[$ item][$ "Name"] == "Table") {
+	var furnname = global.Placeable_Furniture[$ item][$ "Name"]
+	if (furnname == "Table" || furnname == "Menu") {
 		var sprite = object_get_sprite(global.Placeable_Furniture[$ item][$ "Reference"]);
 		var sprw = sprite_get_width(sprite);
 		var sprh = sprite_get_height(sprite);
@@ -98,7 +99,8 @@ if (placing_furniture) {
 		}
 	}
 	
-	if (global.Placeable_Furniture[$ item][$ "Name"] == "Counter") {
+	var itemname = global.Placeable_Furniture[$ item][$ "Name"]
+	if (itemname == "Counter" || itemname == "Chair" || itemname == "Modern Art") {
 		targety += 32;
 	}
 	
@@ -119,7 +121,12 @@ if (placing_furniture) {
 			for (var i = 0; i < array_length(coverage); i++) {
 				validity = validity && (IsValid(coverage[i][0], coverage[i][1]));
 			}
+		} else {
+			for (var i = 0; i < array_length(coverage); i++) {
+				validity = validity && !(IsValid(coverage[i][0], coverage[i][1]));
+			}
 		}
+		
 		if (array_length(floor_manager.GetAnyInArea(coverage)) == 0 && validity) {
 			var newinstance = instance_create_layer(gridx, gridy, "Instances", global.Placeable_Furniture[$ item][$ "Reference"]);
 			newinstance.image_index = ghost_direction;
@@ -135,6 +142,13 @@ if (placing_furniture) {
 			floor_manager.RemoveFurniture(tryother);
 			strategic_layer_manager.money += global.Placeable_Furniture[$ object_get_name(tryother.object_index)][$ "Price"];
 			instance_destroy(tryother);
+		} else {
+			var tryotherdeco = floor_manager.decor.get(playerpointx, playerpointy);
+			if (tryotherdeco != undefined) {
+				floor_manager.RemoveFurniture(tryotherdeco);
+				strategic_layer_manager.money += global.Placeable_Furniture[$ object_get_name(tryotherdeco.object_index)][$ "Price"];
+				instance_destroy(tryotherdeco);
+			}
 		}
 	}
 }

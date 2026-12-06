@@ -1,0 +1,1 @@
+if (instance_exists(navigator)) instance_destroy(navigator);

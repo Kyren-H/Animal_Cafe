@@ -3,7 +3,7 @@
 // ----------------------------
 gui_w = display_get_gui_width();
 gui_h = display_get_gui_height();
-has_end = (room == ENDROOM);
+has_end = (room == ENDROOM_LOSS);
 
 // ----------------------------
 //      MENU COLORS CONFIG

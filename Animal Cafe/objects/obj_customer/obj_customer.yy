@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"examplePerson",
-    "path":"sprites/examplePerson/examplePerson.yy",
+    "name":"spr_customer1_walk_32",
+    "path":"sprites/spr_customer1_walk_32/spr_customer1_walk_32.yy",
   },
   "spriteMaskId":null,
   "visible":true,

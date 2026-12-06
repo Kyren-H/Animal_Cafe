@@ -17,6 +17,7 @@ Save = function () {
 		"expansion" : expansion,
 		"employees" : employees,
 		"unlocked"	: unlocked,
+		"decor"		: ListifyDecor(),
 		"furniture" : ListifyFurniture()
 	}
 	
@@ -28,6 +29,7 @@ Load = function (callback) {
 	
 	floor_manager.furniture.erase();
 	floor_manager.tables = {};
+	floor_manager.decor.erase();
 	
 	strategic_layer_manager.day = data[$ "day"];
 	evening_manager.is_night = data[$ "is_night"];
@@ -38,11 +40,21 @@ Load = function (callback) {
 	global.Unlocked_Menu = data[$ "unlocked"];
 	Expand(data[$ "expansion"]);
 	
-	array_foreach(data[$ "furniture"], function (value) {
-		var iobject = instance_create_layer(value[$ "x"], value[$ "y"], "Instances", asset_get_index(value[$ "obj"]));
-		iobject.image_index = value[$ "image_index"];
-		iobject.Register();
-	});
+	if (is_array(data[$ "furniture"])) {
+		array_foreach(data[$ "furniture"], function (value) {
+			var iobject = instance_create_layer(value[$ "x"], value[$ "y"], "Instances", asset_get_index(value[$ "obj"]));
+			iobject.image_index = value[$ "image_index"];
+			iobject.Register();
+		});
+	}
+	
+	if (is_array(data[$ "decor"])) {
+		array_foreach(data[$ "decor"], function (value) {
+			var iobject = instance_create_layer(value[$ "x"], value[$ "y"], "Instances", asset_get_index(value[$ "obj"]));
+			iobject.image_index = value[$ "image_index"];
+			iobject.Register();
+		});
+	}
 	
 	if (is_method(callback)) {
 		callback();
@@ -53,6 +65,21 @@ ListifyFurniture = function() {
 	var output_list = [];
 	
 	with (type_furniture) {
+		array_push(output_list, {
+			"obj" : object_get_name(object_index),
+			"x"   : x,
+			"y"   : y,
+			"image_index" : image_index
+		});
+	}
+	
+	return output_list;
+}
+
+ListifyDecor = function() {
+	var output_list = [];
+	
+	with (type_decor) {
 		array_push(output_list, {
 			"obj" : object_get_name(object_index),
 			"x"   : x,

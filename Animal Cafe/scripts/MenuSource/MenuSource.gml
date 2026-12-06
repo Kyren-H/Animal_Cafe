@@ -64,7 +64,7 @@ global.Placeable_Furniture = {
 		"Price"		: 15,
 		"Reference" : obj_chair,
 		"Rotating"  : true,
-		"Offset"    : [0, 32],
+		"Offset"    : [0, 4],
 		"Type"		: "Floor"
 		},
 		
@@ -73,7 +73,7 @@ global.Placeable_Furniture = {
 		"Price"		: 30,
 		"Reference" : obj_table,
 		"Rotating"  : false,
-		"Offset"    : [0, 16],
+		"Offset"    : [0, 0],
 		"Type"		: "Floor"
 		},
 		
@@ -102,16 +102,61 @@ global.Placeable_Furniture = {
 		"Rotating"	: false,
 		"Offset"	: [0, 32],
 		"Type"		: "Floor"
+	},
+	
+	"obj_decor_menu" : {
+		"Name"		: "Menu",
+		"Price"		: 15,
+		"Reference" : obj_decor_menu,
+		"Rotating"	: false,
+		"Offset"	: [0, 0],
+		"Type"		: "Wall"
+	},
+	
+	"obj_decor_flowerpot1" : {
+		"Name"		: "Flowerpot 1",
+		"Price"		: 8,
+		"Reference" : obj_decor_flowerpot1,
+		"Rotating"	: false,
+		"Offset"	: [0, 0],
+		"Type"		: "Floor"
+	},
+	
+	"obj_decor_flowerpot2" : {
+		"Name"		: "Flowerpot 2",
+		"Price"		: 8,
+		"Reference" : obj_decor_flowerpot2,
+		"Rotating"	: false,
+		"Offset"	: [0, 0],
+		"Type"		: "Floor"
+	},
+	
+	"obj_decor_hi_board" : {
+		"Name"		: "Greeting Board",
+		"Price"		: 5,
+		"Reference" : obj_decor_hi_board,
+		"Rotating"	: false,
+		"Offset"	: [0, 0],
+		"Type"		: "Floor"
+	},
+	
+	"obj_decor_modern_art" : {
+		"Name"		: "Modern Art",
+		"Price"		: 10,
+		"Reference" : obj_decor_modern_art,
+		"Rotating"	: false,
+		"Offset"	: [0, 16],
+		"Type"		: "Wall"
 	}
 }
 
 global.EmployeeData = {
 	"Chef"	: {
 		"Reference" : obj_employee_chef,
-		"Wage"		: 50
+		"Wage"		: 40
 	},
 	"Server": {
 		"Reference" : obj_employee_server,
-		"Wage"		: 30
+		"Wage"		: 25
 	}
 }

@@ -2,6 +2,7 @@ state = AISTATES.IDLE;
 
 navigator = noone;
 holding = noone;
+facing = 1;
 
 sought_counter = noone;
 returning_hold = false;
@@ -160,4 +161,19 @@ Leave = function() {
 
 InvalidPathHandler = function() {
 	Pause(id);
+}
+
+SetFacing = function(_x, _y) {
+	if (_x <= -1) {
+		sprite_index = spr_employee_walk_32;
+		facing = 1;
+	} else if (_x > 1) {
+		sprite_index = spr_employee_walk_32;
+		facing = -1;
+	} 
+}
+
+SetIdle = function() {
+	sprite_index = spr_employee_idle_32;
+	facing = 1;
 }

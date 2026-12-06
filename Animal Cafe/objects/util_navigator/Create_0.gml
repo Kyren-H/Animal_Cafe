@@ -5,6 +5,7 @@ parent = noone;
 callback = noone;
 permanent = false;
 pause = false;
+cachey = 0;
 tx = noone;
 ty = noone;
 

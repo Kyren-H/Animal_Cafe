@@ -23,6 +23,13 @@ if (!evening_manager.night_menu_open && !production_movement_lock) {
 	}
 
 	if (!moving) {
+		if (delaypass) {
+			delaypass = false;
+		} else {
+			sprite_index = spr_owner_idle_32;
+			facing = 1;
+		}
+		
 		if (!shift) {
 			if (dx != 0 || dy != 0) {
 				tx = convertToGrid(x) + (dx * CELLSIZE);
@@ -37,6 +44,18 @@ if (!evening_manager.night_menu_open && !production_movement_lock) {
 			}
 		}
 	} else {
+		delaypass = true;
+		if (ix <= -1 || iy <= -1) {
+			sprite_index = spr_owner_walk_32;
+			facing = 1;
+		} else if (ix >= 1 || iy >= 1) {
+			sprite_index = spr_owner_walk_32;
+			facing = -1;
+		} else {
+			sprite_index = spr_owner_idle_32;
+			facing = 1;
+		}
+		
 		var distance = point_distance(x, y, tx, ty);
 	
 		if (distance < 1) {

@@ -20,7 +20,10 @@ if (distance < 1) {
 		tx = path[0][0];
 		ty = path[0][1];
 		array_delete(path, 0, 1);
+		
+		parent.SetFacing(tx - parent.x, ty - parent.y);
 	} else {
+		parent.SetIdle();
 		if (is_method(callback)) {
 			callback(parent);
 		}

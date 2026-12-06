@@ -6,10 +6,14 @@ gots = false;
 served = false;
 has_paid = false;
 
+chair = noone;
+facing = 1;
+
 AI_claim = noone;
 PlayerInterventionCallback = noone;
 
 MoveTo = function(target, callback) {
+	chair = (target.object_index == obj_chair) ? target : noone;
 	navigator = instance_create_layer(0, 0, "Instances", util_navigator);
 	navigator.Traverse(id, target, callback);
 }
@@ -46,4 +50,25 @@ Interaction = function(pointer, object = noone) {
 
 InvalidPathHandler = function() {
 	day_manager.Customer_InvalidPathRemoval(id);
+}
+
+SetFacing = function(_x, _y) {
+	if (_x <= -1 || _y <= -1) {
+		sprite_index = spr_customer1_walk_32;
+		facing = 1;
+	} else {
+		sprite_index = spr_customer1_walk_32;
+		facing = -1;
+	} 
+}
+
+SetIdle = function() {
+	if (chair != noone && instance_exists(chair)) {
+		if (chair.image_index == 0 || chair.image_index == 1) {
+			facing = -1;
+		} else {
+			facing = 1;
+		}
+	}
+	sprite_index = spr_customer1_sit_32;
 }

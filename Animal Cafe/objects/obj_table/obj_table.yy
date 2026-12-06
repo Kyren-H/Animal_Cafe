@@ -5,7 +5,7 @@
   "managed":true,
   "name":"obj_table",
   "overriddenProperties":[
-    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"type_furniture","path":"objects/type_furniture/type_furniture.yy",},"propertyId":{"name":"px_overlap","path":"objects/type_furniture/type_furniture.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"16",},
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"type_furniture","path":"objects/type_furniture/type_furniture.yy",},"propertyId":{"name":"px_overlap","path":"objects/type_furniture/type_furniture.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"0",},
   ],
   "parent":{
     "name":"Furniture",
@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"tempTable",
-    "path":"sprites/tempTable/tempTable.yy",
+    "name":"spr_table_32",
+    "path":"sprites/spr_table_32/spr_table_32.yy",
   },
   "spriteMaskId":null,
   "visible":true,

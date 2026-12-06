@@ -1,6 +1,8 @@
 holding = noone;
 moving = false;
 production_movement_lock = false;
+delaypass = false;
+facing = 1;
 
 tx = x;
 ty = y;
